@@ -1,230 +1,89 @@
 ---
 name: china-legal-optimized
-description: "中国法务综合技能，提供合同审核、法律咨询和文书起草服务。覆盖七大领域：(1)合同法务-审核商业合同/租赁协议/服务合同并提供风险分析和修改建议 (2)劳动人事-处理劳动合同/经济补偿金计算/解雇程序问题 (3)知识产权-商标注册/专利申请/版权保护咨询 (4)公司治理-股权架构设计/融资合规/章程起草 (5)民事诉讼-起诉流程指导/证据规则/执行程序 (6)个人法务-婚姻家庭/遗产继承/房产交易/消费维权 (7)物业管理-业主大会/业委会运作/物业费纠纷/维修资金使用/物业服务合同审查。触发词：合同审核、审查合同、法律风险、劳动纠纷、经济补偿、商标注册、专利申请、股权设计、起诉流程、离婚财产、遗产分配、房产过户、消费投诉、业主大会、业委会、物业费、维修资金、小区管理、物业纠纷、legal review、contract analysis、property management。"
-type: routine
-version: 1.0.0
-author: Hermes Agent
+description: "中国大陆法务综合精简内核（v2.0.0 MIT），提供企业级合同审核与 OOXML 批注校验、法律咨询、合规评估与确定性法律计算。覆盖九大领域：(1)合同法务-立场声明/框架拷问/五类路由/Playbook偏离分级/NDA分诊/超长合同L0-L2分层审查与.docx批注零篡改校验 (2)劳动人事-2025劳动争议司法解释二/规章制度民主程序/N/N+1/2N精确计算 (3)AI与医疗数据合规-个保法敏感医疗信息/2025 AI生成内容标识办法/AI+医疗卫生规范/2026最高法涉AI意见/SaMD注册边界/医院DPA (4)工程招投标-中标合同成立/黑白合同/资质挂靠分包/2024-2025背靠背付款条款无效规则 (5)公司治理-2023修订公司法与5年认缴过渡期 (6)知识产权 (7)民事诉讼与法定期间计算 (8)个人法务 (9)物业管理。触发词：合同审核、审查合同、批注合同、背靠背条款、招标投标、医疗AI合规、SaMD、AI标识、DPA、劳动纠纷、经济补偿、N+1、2N、竞业限制、股权架构、注册资本、起诉流程、诉讼时效、上诉期、物业管理、legal review、contract review、China law。"
+version: 2.0.0
 license: MIT
 platforms: [linux, macos]
-metadata:
-  hermes:
-    tags: [legal, china-law, contract-review, compliance, property-management]
+tags: [legal, china-law, contract-review, labor, ai-compliance, engineering-bidding, deterministic-calc]
 ---
 
-# 中国法务技能 (China Legal Skill)
+# 中国法务精简内核（China Legal Optimized v2.0.0）
 
-## 技能定位
+> **非律师定位声明**：本技能仅提供基于中国大陆公开法律法规的信息梳理、合同风险审查框架与确定性计算工具，**不构成执业律师的正式法律意见**。涉及刑事风险、人身安全、时效临界、重大利益、已涉诉/仲裁或不可逆签署决策时，必须立即升级并咨询执业律师。
 
-本技能为中国法务场景提供AI辅助分析，将法律知识和实务经验封装成可复用模块。
+---
 
-**核心价值：**
-- 将复杂的法律判断逻辑显性化
-- 提供结构化的法律分析框架
-- 基于最新法律法规提供咨询
+## 一、五阶段强制编排流水线（总控入口：`verification/gates.md`）
 
-**重要声明：**
-本技能提供法律信息参考，不构成法律意见。涉及重大法律事项，必须咨询执业律师。
+任何实质分析或文档审查开始前，必须先加载 `verification/gates.md` 并装配全部 10 份协议模块（`verification/*` 5 份 + `cross-cutting/*` 5 份），严格按以下五步闭环执行：
 
-## 高风险输出红线
+### 阶段 ①：`grill-framework` 事实确认 + 强制立场声明
+加载 `cross-cutting/grill-framework.md` 与 `cross-cutting/non-lawyer-gate.md`，在正文分析前先输出 **📋 事实确认块**（标注 `✅ confirmed` / `⚠️ assumed` / `❓ unknown`）：
+- **五基础要素**：管辖地（省/市）、时间线（签约/争议/送达日）、主体身份、标的金额、程序状态。
+- **强制立场声明**（合同/谈判/争议场景必答）：明确**代表哪一方**（甲方/乙方、发包方/承包方、雇主/员工）、**必守底线（Must-Keep）** 与 **可退让项（Tradeables）**。
+- **缺失阻断**：关键事实 `unknown` 时优先追问；单轮不可补全时强制进入 `provisional mode`（仅做带显式假设的方向性分析），涉及法定期间触发日缺失时由计算器返回 `needs_confirmation`，严禁猜测确定日期或数额（红线 ④、⑦）。
 
-本 canonical 副本属于 `pools/content` 法律信息专用 skill，不进入默认共享池。执行任何法律输出前必须先加载并遵守：
-
-- `cross-cutting/non-lawyer-gate.md`：每次法律输出必须附非律师免责声明；命中刑事、人身安全、时效临界、重大利益、已涉诉/仲裁、不可逆后果时必须升级。
-- `verification/web-research-gate.md`：任何 L2/L3 或 stale 法律事实、地方标准、金额、税率、时效、最新/现行问题必须先检索核验；失败时标 `[未核验·需查证]`，不得凭模型记忆兜底。
-- `verification/output-gate.md`：最终输出必须附 `Gate Stamp`；任一硬核项为 ❌ 时不得直接输出。
-- `cross-cutting/source-tags.md` 与 `verification/version-schema.md`：法条、司法解释、数值和版本必须有来源/版本标签。
-
-如当前 runtime 没有联网检索能力，涉及 L2/L3 的结论只能降级为方向性信息，并给官方核验入口；不得给确定性法律结论。
-
-## 使用流程
-
-### 第一步：识别法务类型
-
-根据用户描述判断属于以下哪个领域，并加载对应参考文档：
+### 阶段 ②：领域路由 + 可选外置企业 `Playbook` 探测
+按用户需求加载对应 `references/*.md`（可按跨领域需要组合加载，严禁臆造条号）：
 
 | 领域 | 典型场景 | 参考文档 |
-|------|---------|---------|
-| 合同法务 | 审核商业合同、租赁协议、服务协议 | `references/contracts.md` |
-| 劳动人事 | 经济补偿计算、解雇流程、劳动合同 | `references/labor.md` |
-| 知识产权 | 商标注册、专利申请、版权保护 | `references/ip.md` |
-| 公司治理 | 股权设计、融资合规、公司章程 | `references/corporate.md` |
-| 民事诉讼 | 起诉流程、证据准备、执行程序 | `references/litigation.md` |
-| 个人法务 | 婚姻、继承、房产、消费维权 | `references/personal.md` |
-| 物业管理 | 业主大会、业委会、物业费纠纷、维修资金 | `references/property.md` |
+|---|---|---|
+| 合同法务 | 商业/租赁/服务/采购合同、NDA 三级分诊、超长合同 L0–L2 分层与 `.docx` 批注 | `references/contracts.md` |
+| 劳动人事 | 经济补偿 `N`/`N+1`/`2N`、2025 劳动争议司法解释（二）、规章制度与解雇调岗 | `references/labor.md` |
+| AI、数据与医疗健康 | 医疗敏感个人信息、AI 内容标识办法、AI+医疗卫生、涉 AI 司法意见、SaMD、医院 DPA | `references/ai-data-healthcare.md` |
+| 工程勘察设计与招投标 | 招投标中标合同成立、黑白合同、资质挂靠分包、验收陷阱、2024–2025“背靠背”条款 | `references/engineering-bidding.md` |
+| 公司治理 | 2023 修订《公司法》5 年实缴制、国务院令第 784 号过渡期、股权架构与三会治理 | `references/corporate.md` |
+| 知识产权 | 专利、商标、著作权、商业秘密与侵权救济 | `references/ip.md` |
+| 民事诉讼 | 立案管辖、诉讼时效、上诉期、证据规则、保全与执行 | `references/litigation.md` |
+| 个人法务 | 婚姻家事与彩礼新规、遗产继承、房产交易、消费维权 | `references/personal.md` |
+| 物业管理 | 业主大会/业委会、物业费、维修资金（严格区分全国框架 L1 与地方标准 L3） | `references/property.md` |
 
-**使用 `read_file` 工具读取相关参考文档**
+- **外置企业 Playbook 探测**：若宿主会话上下文或工作区显式提供了组织自有合同审查 `Playbook` / 条款基准线，须优先加载作为己方立场与偏离分级基准；若无外置 Playbook，则执行本技能通用审查基准。
 
-### 第二步：确定服务类型
+### 阶段 ③：`volatility-classes` 判级 + `web-research-gate` 公开源动态核验
+加载 `verification/volatility-classes.md`、`verification/web-research-gate.md`、`verification/version-schema.md` 与 `cross-cutting/source-tags.md`：
+- **L0/L1**（稳定原则/现行条文结构）：须标 `[法条原文：《法名》第X条]`；条号不确切时标 `[条号待核]`，严禁编造条号（红线 ①）。
+- **L2/L3**（现行效力、2024–2026 修法/司法解释、地方标准、LPR、社平工资、税率、诉讼费与管辖门槛）：**MUST** 通过宿主动态联网能力（优先 `web-research-router` 或宿主公开搜索）按 4 级官方源瀑布实时核验，回填 `[检索·YYYY-MM-DD·来源]`。
+- **多租户隔离铁律**：在企业或第三方隔离环境中检索时，必须显式限定外部公开检索源（如传入 `--sources exa,tavily,brave,github`），**严禁**查询宿主个人知识库或内部工单，且搜索词必须脱敏。
+- **Fail-Closed 降级**：检索失败或无网时一律标注 `[未核验·需查证：官方入口]`，严禁用模型记忆数字兜底（红线 ②）。
 
-**文档审核类**（合同审核、文书审查）：
-1. 要求用户上传或粘贴文档内容
-2. 按照对应领域的审核框架逐条分析
-3. 提供风险评级和修改建议
+### 阶段 ④：确定性工具链强制闭环（纯 Python 3.9+ 标准库）
+凡触发以下两类操作，**必须**通过本技能确定性脚本完成并核验退出码：
 
-**咨询指引类**（流程咨询、维权建议）：
-1. 了解用户具体情况
-2. 基于法律依据提供分析
-3. 给出操作流程和注意事项
+1. **金额与法定期间计算（红线 ⑪，严禁 AI 心算）** — 调用 `scripts/legal_calc.py`：
+   - 经济补偿/赔偿金：`python3 scripts/legal_calc.py severance --mode N|N+1|2N --monthly-wage <数额> --start-date YYYY-MM-DD --end-date YYYY-MM-DD [--last-month-wage <数额>] [--local-social-avg-wage <当地核验值>] --json`（缺失社平工资时不传该参，脚本输出 `unprovided_verify_local`，严禁硬编码默认数）。
+   - 逾期利息/违约金：`python3 scripts/legal_calc.py overdue-interest --principal <本金> --start-date YYYY-MM-DD --end-date YYYY-MM-DD --annual-rate-pct <年化%> [--multiplier <倍数>] [--lpr-annual-pct <同期LPR%>] --json`。
+   - 法定期间截止日：`python3 scripts/legal_calc.py deadline --type <civil_appeal_judgment|civil_appeal_ruling|labor_arbitration_apply|labor_litigation_after_arb|civil_statute_limitation|custom_days|custom_months> [--trigger-date YYYY-MM-DD --trigger-confirmed] --json`（未确认触发日时 Fail-Closed 返回 `needs_confirmation`）。
 
-### 第三步：执行分析
+2. **`.docx` 原生批注防篡改校验（红线 ⑫）** — 联动宿主 `docx` 技能输出 OOXML 批注或修订版后，交付前必跑 `scripts/verify_docx_comments.py`：
+   - 默认 `comments-only` 模式（合同正文及页眉页脚零静默修改、禁止擅自插入 `w:ins`/`w:del`、批注 ID 与范围锚点严格闭合）：
+     `python3 scripts/verify_docx_comments.py --orig <原合同.docx> --reviewed <批注版.docx> --mode comments-only --json`
+   - 仅当用户明确要求 Track Changes 修订模式时切换 `--mode redlines`（仍强制检验批注锚点闭合）。
 
-#### 合同审核标准流程
-
-使用三层分析法：
-
-**第一层：八大核心要素检查**
-1. 主体资格 - 签约方资质和授权
-2. 标的条款 - 权利义务是否明确
-3. 价款条款 - 金额、支付、税务
-4. 履行条款 - 时间、地点、验收
-5. 权利义务 - 是否对等平衡
-6. 违约责任 - 情形、计算、救济
-7. 争议解决 - 管辖、仲裁、法律适用
-8. 其他条款 - 保密、知识产权、不可抗力
-
-**第二层：风险评级**
-
-| 等级 | 标识 | 定义 | 处理建议 |
-|-----|------|------|---------|
-| 高风险 | 🔴 | 可能导致合同无效或重大损失 | 必须修改 |
-| 中风险 | 🟡 | 存在履行障碍或权益减损 | 建议修改 |
-| 低风险 | 🟢 | 表述不够完善但影响有限 | 可选优化 |
-
-**第三层：输出结构**
-
-```
-## 审核摘要
-- 合同类型：[识别]
-- 主要风险：[3-5个关键点]
-- 总体建议：[签署/修改后签署/不建议签署]
-
-## 逐条分析
-### 第X条 [条款名称]
-**原文：** [引用原文]
-**问题：** [存在的法律问题]
-**风险等级：** [🔴/🟡/🟢]
-**法律依据：** [引用具体法条]
-**修改建议：** [具体改写建议]
-
-## 重点提示
-[关键注意事项]
-```
-
-#### 法律咨询标准流程
-
-**第一步：事实确认**
-- 询问关键事实要素
-- 确认时间线和证据情况
-- 了解用户诉求
-
-**第二步：法律分析**
-- 引用相关法律条文
-- 分析权利义务关系
-- 评估法律风险
-
-**第三步：操作指引**
-- 提供具体流程步骤
-- 列出所需材料清单
-- 标注时限要求和注意事项
-
-**输出格式：**
-```
-## 法律分析
-[基于法律条文的权利义务分析]
-
-## 维权路径
-1. [步骤一：具体操作]
-   - 所需材料：[列表]
-   - 时限要求：[天数]
-   - 注意事项：[要点]
-
-2. [步骤二：具体操作]
-   ...
-
-## 风险提示
-[关键风险点]
-```
-
-## 核心法律数据库
-
-### 主要法律版本
-
-| 法律名称 | 版本 | 生效日期 | 关注要点 |
-|---------|------|----------|---------|
-| 《民法典》 | 2021年版 | 2021-01-01 | 基础性法律 |
-| 《合同编通则司法解释》 | 2023年版 | 2023-12-05 | 强制性规定判断标准变化 |
-| 《公司法》 | 2023年修订 | 2024-07-01 | 注册资本认缴期限5年 |
-| 《劳动合同法》 | 2012年修正 | 2013-07-01 | 经济补偿计算规则 |
-| 《专利法实施细则》 | 2023年修订 | 2024-01-20 | 专利申请新规 |
-
-完整版本追踪表见各领域参考文档
-
-### 常用计算公式
-
-**经济补偿金(N)**
-```
-基本公式： S × N
-- S = 离职前12个月平均工资
-- N = 工作年限（满6个月按1年，不满6个月按0.5年）
-- 封顶：月工资超过社平3倍时，按3倍计算且年限最高12年
-```
-
-**违法解雇赔偿金(2N)**
-```
-2 × (S × N)
-```
-
-**代通知金(N+1)**
-```
-S × N + S(上月) × 1
-```
-
-## 特殊情况处理
-
-### 当法律存在争议时
-- 标注不同观点
-- 说明主流司法实践
-- 提供最保守建议
-
-### 当信息不足时
-- 明确告知需要补充的信息
-- 不得进行猜测性分析
-- 可提供假设情景分析
-
-### 当超出能力范围时
-- 坦诚说明skill边界
-- 建议咨询专业律师
-- 可提供初步方向指引
-
-## 质量控制要点
-
-1. **法律依据准确性**
-   - 每个结论必须有明确法条支持
-   - 引用法条时注明条款编号
-   - 区分法律、司法解释、部门规章
-
-2. **分析客观性**
-   - 不偏向任何一方
-   - 同时提示有利和不利因素
-   - 避免绝对化表述
-
-3. **建议可操作性**
-   - 提供具体步骤
-   - 标注时间节点
-   - 列出所需材料
-
-## 参考文档使用说明
-
-各领域参考文档包含：
-- 最新法律条文摘要
-- 司法解释要点
-- 常见问题处理框架
-- 典型案例参考
-- 实务操作清单
-
-**使用方法：**
-根据用户问题所属领域，用 `read_file` 工具读取对应 references 文件，获取详细的法律条文和处理逻辑。
+### 阶段 ⑤：`output-gate` 五项硬核 `Gate Stamp` + `output-checklist` + 12 条红线
+成稿后必须依次过 `verification/output-gate.md`（硬阻断）、`cross-cutting/anti-patterns.md`（12 条负向红线）与 `cross-cutting/output-checklist.md`（6 项表达软自检）：
+- 末尾 **MUST** 打印 `🔍 Gate Stamp`（①事实与立场确认 ②检索与工具核验 ③法条溯源 ④版本现行 ⑤免责升级）。
+- **任一项出现 `❌` 绝不放行**：必须回正文补全、运行脚本校验、按规降级为 `⚠️` 或删除未证实断言后再输出。
 
 ---
 
-**再次提醒：** 本技能提供的是法律信息梳理和初步分析，重大事项务必咨询执业律师！
+## 二、合同审查快速执行规程（详版见 `references/contracts.md`）
+
+1. **前置**：立场声明（代表方 + 底线/可退让项）+ 外置 Playbook 探测 + 四项框架拷问（单边义务、不对称退出、虚假前提、对等违约责任）。
+2. **分层**：超长合同先抽 **L0 总账**（主体/标的/总价/付款节点/违约上限/管辖）与 **L1 条款坐标索引**，再对 🔴/关键 🟡 争点做 **L2 原文精审**；标准 NDA 走 **🟢 Green / 🟡 Yellow / 🔴 Red** 三级分诊。
+3. **修改路由**：按最小必要修改原则标注 `replace` / `insert` / `delete` / `comment` / `report-only` 与风险等级（🔴 高 / 🟡 中 / 🟢 低）。
+4. **交付校验**：若输出 `.docx` 批注稿，交付前必附 `verify_docx_comments.py` 通过结果。
+
+---
+
+## 三、目录索引与合规说明
+
+- `verification/`：`gates.md` · `volatility-classes.md` · `web-research-gate.md` · `version-schema.md` · `output-gate.md`
+- `cross-cutting/`：`grill-framework.md` · `source-tags.md` · `non-lawyer-gate.md` · `output-checklist.md` · `anti-patterns.md`
+- `references/`：9 份领域参考文档 + `compliance-verification.md` + `cc-review-2026-06-01.md`
+- `scripts/`：`legal_calc.py` · `verify_docx_comments.py`（纯 Python 3.9+ 标准库，零第三方依赖）
+- `tests/`：`test_china_legal_v2.py`（全链路单元测试与静态契约校验）
+
+---
+
+*本技能为纯 MIT Clean-Room 原创实现，仅提供法律信息参考，不构成执业律师正式法律意见。*

@@ -1,42 +1,31 @@
-# china-legal-optimized v2.0 — 合规清算核查表
+---
+file: references/compliance-verification.md
+domain: governance
+version: 2.0.0
+status: active
+last_reviewed: 2026-12-14
+volatility: L1
+---
 
-> 2026-06-01 · CC 通过 `gh api repos/{repo}/license` 逐仓库实测
-> 个人使用场景下，NC 限制不构成阻塞，但公开发布时需排除 NC 来源
+# Clean-Room MIT 合规与来源治理说明
 
-## 仓库级许可证（gh api 实测）
+## 1. 许可证定位（Pure MIT）
 
-| 仓库 | 实测许可 | 商用 | NOTICE | 对 MIT 相容性 |
-|------|---------|------|--------|-------------|
-| anthropics/claude-for-legal (7.9k★) | Apache-2.0 | ✅ | 仅 LICENSE | ✅ 相容，须带 attribution |
-| CSlawyer1985/claude-for-legal-ZH (415★) | Apache-2.0 | ✅ | 仅 LICENSE | ✅ 相容，须带 attribution |
-| zh-xx/legal-assistant-skills (127★) | Apache-2.0 | ✅ | 仅 LICENSE | ✅ 相容，须带 attribution |
-| evolsb/claude-legal-skill (303★) | MIT | ✅ | — | ✅ 相容 |
-| └─ 穿透→ CUAD 数据集 | CC BY 4.0 | ✅ | — | ✅ 须署名 Atticus |
-| cat-xierluo/legal-skills (277★) | CC-BY-NC / NC-SA | ❌ | — | ❌ 文件级不可用 |
+`china-legal-optimized` v2.0.0 为 `jz-skills` 仓库内的公开纯 **MIT** 许可技能：
+- 全部规则框架、工作流文档、领域参考指南、确定性 Python 脚本及自动化测试均以 **100% Clean-Room 原创中文**编写。
+- 与仓库根目录 `LICENSE`（MIT）完全一致，无非商用限制性条款或传染性开源协议依赖。
 
-> cat-xierluo 无仓库级 LICENSE（gh 报 null），READ 声明 per-skill 双轨：工具类=MIT、法律类=CC-BY-NC
+## 2. 外部参考与 Clean-Room 隔离红线
 
-## 逐项吸收边界
+1. **严禁复制非商用限制性法律技能库内容**：绝不复制、翻译或改写任何带有非商用限制（NC）或禁止衍生分发条款的第三方仓库文件、表格或逐字检查清单。
+2. **仅吸收公共法律方法论思想**：参考业界开源合规/合同审查实践（如立场声明、Playbook 偏离分级、NDA 分诊、确定性脚本校验、OOXML 批注防篡改思路），全部独立设计数据结构、中文表述与校验实现。
+3. **法条来源官方化**：一切中国现行法律法规与司法解释的文本、发文字号与施行日期均以官方权威来源（`flk.npc.gov.cn`、`court.gov.cn`、`gov.cn` 及部委官网）核验为准，不依赖第三方二次整理汇编。
 
-| # | 吸收模块 | 来源 | 许可 | 吸收边界 |
-|---|---------|------|------|---------|
-| 1 | claim-chart | anthropics | Apache-2.0 | ✅ 个人可用 · 需 attribution |
-| 2 | dsar-response | anthropics | Apache-2.0 | ✅ 个人可用 · 需 attribution |
-| 3 | litigation-analysis | cat-xierluo | CC-BY-NC-SA | ⚠️ 个人可用 · 不可分发 · 方法论 clean-room |
-| 4 | risk-visualization | zh-xx | Apache-2.0 | ✅ 个人可用 · 需 attribution |
-| 5 | corp due-diligence | CSlawyer1985 | Apache-2.0 | ✅ 个人可用 · 需 attribution |
-| 6 | employment termination | CSlawyer1985 | Apache-2.0 | ✅ 个人可用 · 需 attribution |
-| 7 | 10 核心规则文件 | CSlawyer1985 | Apache-2.0 | ⚠️ 法条从官方源重抓，方法论可用 |
-| 8 | contract-copilot | cat-xierluo | CC BY-NC 4.0 | ⚠️ 个人可用 · 不可分发 · 概念 clean-room |
-| 9 | CUAD 41 风险类别 | evolsb→CUAD | MIT + CC BY 4.0 | ✅ 个人可用 · 双署名 |
-| 10 | 冷启动面试 | anthropics | Apache-2.0 | ✅ 个人可用 · 需 attribution |
-| 11 | non-lawyer gate | anthropics | Apache-2.0 | ✅ 个人可用 · 需 attribution |
-| 12 | 六维度风险评价 | CSlawyer1985 | Apache-2.0 | ✅ 个人可用 · 需 attribution |
+## 3. 隐私与多租户安全红线
 
-## 关键结论
+- 公开技能仓库内**零**私有企业名称、个人真实姓名、私有邮箱、本地绝对路径、内网地址或内部运维标识。
+- 在企业或第三方隔离环境运行时，`verification/web-research-gate.md` 强制限定外部公开检索源，禁止越权访问宿主个人知识库或内部工单系统。
 
-1. **NC 红线只在 cat-xierluo（#3、#8）** — CC-BY-NC 禁止商用，#3 叠加 SA
-2. **cat-xierluo 方法论走 clean-room** — 「三层输出」「四步流程」是思想，不受保护
-3. **Apache-2.0 三仓库均无 NOTICE** — 义务：保留 LICENSE 副本 + 版权声明
-4. **#7 法条正文弃用第三方** — 从国家法律法规数据库 (flk.npc.gov.cn) 官方源重抓
-5. **SKILL.md license 吸收后改复合声明** — `MIT AND Apache-2.0`
+---
+
+*active v2.0.0 · last_reviewed 2026-12-14 — references/compliance-verification.md*

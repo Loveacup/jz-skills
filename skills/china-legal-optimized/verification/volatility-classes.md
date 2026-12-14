@@ -2,14 +2,15 @@
 file: verification/volatility-classes.md
 role: 地基 · 概念根（零依赖，被 6 个文件引用）
 consumed-by: [web-research-gate, version-schema, output-gate, source-tags, anti-patterns, gates]
-status: draft v0.1
-last_reviewed: 2026-06-01
+status: active
+version: 2.0.0
+last_reviewed: 2026-12-14
 ---
 
 # 挥发性分级 · Volatility Classes
 
 > **本文件是 china-legal 验证层的地基。** 任何法律**事实性断言**（法条、数字、期限、是否现行有效）在写入正文前，**MUST** 先用本表判定挥发等级 L0–L3；等级决定核验强度。判级歧义时 **就高不就低**。
-> 📌 **标签规则不在本表**：每级应标哪个 source-tag，以 [[source-tags]] §3 为**唯一数据源**（裁定 #1——本表只判级、不复制标签映射）。
+> 📌 **标签规则不在本表**：每级应标哪个 source-tag，以 `cross-cutting/source-tags.md` §3 为**唯一数据源**（裁定 #1——本表只判级、不复制标签映射）。
 
 ## 0. 一句话规则
 
@@ -28,7 +29,7 @@ last_reviewed: 2026-06-01
 | **L2** | 修法 / 解释 | 现行有效性本身存疑、最新变动 | **必触发** | 新司法解释、修正案、过渡期 |
 | **L3** | 高挥发数值 | 数字 / 费率 / 地方标准，按年按市浮动 | **必触发** | 契税率、社平基数、维修资金单价 |
 
-\* L1 在「VERSION.yaml 标记 stale」或「条款近期被修法波及」时升级触发闸门②。
+\* L1 在「参考文档 YAML frontmatter 判定为 stale」或「条款近期被修法波及」时升级触发闸门②。
 
 ## 2. 逐级详述
 
@@ -44,7 +45,7 @@ last_reviewed: 2026-06-01
 - **核验**：标注法律版本号 + 周期核验（季 / 半年）；引用须定位**现行有效**条款。
 - **🔴 防 512 铁律**：条号不确定时，**MUST** 描述规则内容 + 标 [条号待核]，**MUST NOT** 编造精确条号。
   > v1.0 反例：「《民法典》512 条要求标的确定」← 512 实为电子合同交付时间，张冠李戴。
-- **升级触发闸门②**：(a) VERSION.yaml 标 stale；(b) 该条款可能被近期修法 / 新解释波及。
+- **升级触发闸门②**：(a) 参考文档 `last_reviewed` 超期（判定为 stale）；(b) 该条款可能被近期修法 / 新解释波及。
 
 ### L2 — 修法与解释（Volatile / Legal-change）
 - **判据**：法律体系**正在变动**的部分——「现行有效性」本身存疑。新司法解释、修正案、新法、指导性案例、被废止 / 取代的旧规，以及一切「最新 / 最近 / 今年新规」类问题。
@@ -75,7 +76,7 @@ last_reviewed: 2026-06-01
 | L2 | **必触发** |
 | L3 | **必触发** |
 
-> 📌 **标签归属（裁定 #1）**：检索成功 / 失败各标什么 source-tag、各级允许 / 禁用哪些标签，**全部以 [[source-tags]] §3 为唯一数据源**——本表只负责「是否触发、触发强度」，不复制标签映射。
+> 📌 **标签归属（裁定 #1）**：检索成功 / 失败各标什么 source-tag、各级允许 / 禁用哪些标签，**全部以 `cross-cutting/source-tags.md` §3 为唯一数据源**——本表只负责「是否触发、触发强度」，不复制标签映射。
 
 ## 4. 判级决策树
 
@@ -121,7 +122,7 @@ last_reviewed: 2026-06-01
 | 下游文件 | 取用本表的什么 |
 |---|---|
 | `web-research-gate` | L2/L3 判定 → 决定是否触发实时检索 |
-| `version-schema` | VERSION.yaml 的 volatility 字段取值域（L0–L3） |
+| `version-schema` | `references/*.md` YAML frontmatter 的 `volatility` 字段取值域（L0–L3） |
 | `output-gate` | Gate Stamp 第②项逐断言核：L2/L3 是否带检索戳 |
 | `source-tags` | **消费本表的级别定义**；标签×级别映射由 source-tags §3 主持（裁定 #1，依赖方向：source-tags → 本表） |
 | `anti-patterns` | 红线 ②「凭记忆给 L3」、⑨「用过期版本」引用本表 |
@@ -129,4 +130,4 @@ last_reviewed: 2026-06-01
 
 ---
 
-*draft v0.1 · last_reviewed 2026-06-01 — verification/volatility-classes.md*
+*active v2.0.0 · last_reviewed 2026-12-14 — verification/volatility-classes.md*

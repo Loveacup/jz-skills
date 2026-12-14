@@ -3,13 +3,14 @@ file: cross-cutting/output-checklist.md
 role: 表达质量自检（L2 · 软自检，不阻断）
 depends_on: [source-tags]
 consumed-by: [gates]
-status: draft v0.1
-last_reviewed: 2026-06-01
+status: active
+version: 2.0.0
+last_reviewed: 2026-12-14
 ---
 
 # 表达质量自检 · Output Checklist
 
-> 成稿后的**软自检**——只管「表达好不好、专不专业」，**不管事实对不对**（事实归 [[output-gate]] 硬闸门）。v1.0 的「质量控制要点」是 3 条散文，本文件把它变成 **6 项可勾选清单**。软自检：**不阻断输出，但任一项未达标 MUST 修正或显式说明**。
+> 成稿后的**软自检**——只管「表达好不好、专不专业」，**不管事实对不对**（事实归 `verification/output-gate.md` 硬闸门）。将质量控制要点固化为 **6 项可勾选清单**。软自检：**不阻断输出，但任一项未达标 MUST 修正或显式说明**。
 
 ## 0. 核心铁律
 
@@ -33,7 +34,7 @@ last_reviewed: 2026-06-01
 
 **展开两项**：
 - **③ 客观性**是法律分析的命脉——对己不利的因素 **MUST** 主动提示，呼应 v1.0「分析客观性」。
-- **⑥ 无绝对化**与 [[non-lawyer-gate]] 呼应：HARD 升级时尤其禁确定性措辞（法律充满不确定性）。
+- **⑥ 无绝对化**与 `cross-cutting/non-lawyer-gate.md` 呼应：HARD 升级时尤其禁确定性措辞（法律充满不确定性）。
 
 ## 2. 与 output-gate 的分工（钉死边界）
 
@@ -57,7 +58,7 @@ last_reviewed: 2026-06-01
 
 ## 4. HARD 升级时的协调（解 open-issue #2）
 
-当 [[non-lawyer-gate]] 触发 **HARD 升级**（要求「不给确定性结论」）时，与第④项「可操作」冲突——**定优先级**：
+当 `cross-cutting/non-lawyer-gate.md` 触发 **HARD 升级**（要求「不给确定性结论」）时，与第④项「可操作」冲突——**定优先级**：
 
 ```
 HARD 升级  >  可操作性
@@ -67,8 +68,8 @@ HARD 升级  >  可操作性
 
 ## 5. 依赖方向（钉死）
 
-- **上游依赖**：[[source-tags]]（第⑤项的标签格式规范）。
-- **运行时位置**：由 `gates` 编排在 [[output-gate]] **之后**调用（先过事实闸门，再表达自检）。本文件与 output-gate **平行、不互相依赖**。
+- **上游依赖**：`cross-cutting/source-tags.md`（第⑤项的标签格式规范）。
+- **运行时位置**：由 `verification/gates.md` 编排在 `verification/output-gate.md` **之后**调用（先过事实闸门，再表达自检）。本文件与 output-gate **平行、不互相依赖**。
 
 ## 6. 正例 / 反例（v1.0 实锚）
 
@@ -77,4 +78,4 @@ HARD 升级  >  可操作性
 
 ---
 
-*draft v0.1 · last_reviewed 2026-06-01 — cross-cutting/output-checklist.md*
+*active v2.0.0 · last_reviewed 2026-12-14 — cross-cutting/output-checklist.md*

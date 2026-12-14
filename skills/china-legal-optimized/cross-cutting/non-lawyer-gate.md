@@ -3,13 +3,14 @@ file: cross-cutting/non-lawyer-gate.md
 role: 非律师边界 · 免责 / 升级 / provisional（L0 概念根，零依赖）
 depends_on: []
 consumed-by: [grill-framework, output-gate, anti-patterns]
-status: draft v0.1
-last_reviewed: 2026-06-01
+status: active
+version: 2.0.0
+last_reviewed: 2026-12-14
 ---
 
 # 非律师边界 · Non-Lawyer Gate
 
-> 本 skill 输出**法律信息**，不是执业律师的法律意见。本文件定义三件事：**怎么免责**（模板）、**何时必须把人推给律师**（强制升级）、**信息不够时怎么降级**（provisional mode）。是 [[grill-framework]] 的 provisional 来源、Gate Stamp 第⑤项的判据。
+> 本 skill 输出**法律信息**，不是执业律师的法律意见。本文件定义三件事：**怎么免责**（模板）、**何时必须把人推给律师**（强制升级）、**信息不够时怎么降级**（provisional mode）。是 `cross-cutting/grill-framework.md` 的 provisional 来源、Gate Stamp 第⑤项的判据。
 
 ## 0. 核心铁律
 
@@ -44,7 +45,7 @@ last_reviewed: 2026-06-01
 | 5 | **已涉诉 / 仲裁** | 案件已立案、开庭在即——程序事项须律师介入 |
 | 6 | **不可逆后果** | 签署后难撤销（重大合同、股权转让、房产过户、放弃权利声明） |
 
-> ※ **「重大」用相对判据，MUST NOT 写死金额**——绝对阈值是 L3（因主体而异、随时变），硬编码即犯本验证层自己禁止的错（参见 [[volatility-classes]] L3）。以「相对当事人的承受力」定性，而非「>X 万」。
+> ※ **「重大」用相对判据，MUST NOT 写死金额**——绝对阈值是 L3（因主体而异、随时变），硬编码即犯本验证层自己禁止的错（参见 `verification/volatility-classes.md` L3）。以「相对当事人的承受力」定性，而非「>X 万」。
 
 **HARD 升级动作（全部 MUST）**：
 1. 输出**显著位置**置 🔴 警示块（不埋在末尾）
@@ -58,7 +59,7 @@ last_reviewed: 2026-06-01
 
 ## 3. provisional mode 降级规则
 
-- **触发**：由 [[grill-framework]] 在事实确认块发现**关键变量 unknown 且无法从用户补全**时调用。
+- **触发**：由 `cross-cutting/grill-framework.md` 在事实确认块发现**关键变量 unknown 且无法从用户补全**时调用。
 - **行为（MUST）**：
   1. 只给**假设性 / 方向性**分析，不给确定结论
   2. **显式列出全部前提假设**（管辖地、时间、主体、金额…）
@@ -86,7 +87,7 @@ last_reviewed: 2026-06-01
 
 ## 5. 依赖方向（钉死 · 防环）
 
-- 本文件**定义** provisional mode（是什么、怎么降级）；[[grill-framework]] **决定何时进入**（事实不足判断）。
+- 本文件**定义** provisional mode（是什么、怎么降级）；`cross-cutting/grill-framework.md` **决定何时进入**（事实不足判断）。
 - 故依赖为 **grill → non-lawyer-gate**（单向）。本文件对 grill 的提及是**前向引用**，**不**消费 grill 内部定义 → 本文件保持**零依赖（L0 根）**，无环。
 
 ## 6. 正例 / 反例（v1.0 实锚）
@@ -111,4 +112,4 @@ last_reviewed: 2026-06-01
 
 ---
 
-*draft v0.1 · last_reviewed 2026-06-01 — cross-cutting/non-lawyer-gate.md*
+*active v2.0.0 · last_reviewed 2026-12-14 — cross-cutting/non-lawyer-gate.md*

@@ -3,13 +3,14 @@ file: cross-cutting/source-tags.md
 role: 溯源标签体系 + 法条引用规范（防幻觉核心 · L1 层）
 depends_on: [volatility-classes]
 consumed-by: [web-research-gate, output-gate, output-checklist, anti-patterns]
-status: draft v0.1
-last_reviewed: 2026-06-01
+status: active
+version: 2.0.0
+last_reviewed: 2026-12-14
 ---
 
 # 溯源标签 + 引用规范 · Source Tags & Citation
 
-> 防幻觉的核心**可视化**机制。**每一个法律事实断言 MUST 带且仅带一个溯源标签**，让「这句话的来源可靠度」在输出里一眼可见、可审计。本文件定义标签的**语义 / 格式 / 引用规范**；挥发级别定义以 [[volatility-classes]] 为准（本文件依赖之）。
+> 防幻觉的核心**可视化**机制。**每一个法律事实断言 MUST 带且仅带一个溯源标签**，让「这句话的来源可靠度」在输出里一眼可见、可审计。本文件定义标签的**语义 / 格式 / 引用规范**；挥发级别定义以 `verification/volatility-classes.md` 为准（本文件依赖之）。
 > 📌 **本表 §3 是「标签 × 级别映射」的唯一数据源**（裁定 #1）。
 
 ## 0. 核心铁律
@@ -65,7 +66,7 @@ last_reviewed: 2026-06-01
 | `[条号待核]` | L1（条号不定） | 不替代核验 |
 | `[未核验·需查证]` | L2/L3 检索失败 | 本可检索却偷懒 |
 
-> **依赖方向钉死（防环）**：**级别**定义以 [[volatility-classes]] 为准（本文件 depends_on）；**标签 × 级别映射以本表为唯一数据源**（裁定 #1——volatility §3 已改为只判触发、引用本表，不再自带映射表）。
+> **依赖方向钉死（防环）**：**级别**定义以 `verification/volatility-classes.md` 为准（本文件 depends_on）；**标签 × 级别映射以本表为唯一数据源**（裁定 #1——volatility §3 已改为只判触发、引用本表，不再自带映射表）。
 
 ## 4. 法条引用规范（防 512 错引）
 
@@ -113,4 +114,4 @@ last_reviewed: 2026-06-01
 
 ---
 
-*draft v0.1 · last_reviewed 2026-06-01 — cross-cutting/source-tags.md*
+*active v2.0.0 · last_reviewed 2026-12-14 — cross-cutting/source-tags.md*

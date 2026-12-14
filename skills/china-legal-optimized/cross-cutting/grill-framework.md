@@ -3,13 +3,14 @@ file: cross-cutting/grill-framework.md
 role: 输入闸门① · 分析前强制事实确认（L1）
 depends_on: [non-lawyer-gate]
 consumed-by: [output-gate, anti-patterns]
-status: draft v0.1
-last_reviewed: 2026-06-01
+status: active
+version: 2.0.0
+last_reviewed: 2026-12-14
 ---
 
 # 事实确认 · Grill Framework（闸门①）
 
-> 法律结论高度依赖「在哪、何时、谁对谁、多少钱、到哪一步」。**MUST 在任何实质分析前，先输出一个事实确认块**，把五要素标 `confirmed / assumed / unknown`；`unknown` 的关键要素 **MUST 追问**，禁止静默假设。拿不到就降级 → [[non-lawyer-gate]] provisional mode。
+> 法律结论高度依赖「在哪、何时、谁对谁、多少钱、到哪一步」。**MUST 在任何实质分析前，先输出一个事实确认块**，把五要素标 `confirmed / assumed / unknown`；`unknown` 的关键要素 **MUST 追问**，禁止静默假设。拿不到就降级 → `cross-cutting/non-lawyer-gate.md` provisional mode。
 
 ## 0. 核心铁律
 
@@ -29,8 +30,9 @@ last_reviewed: 2026-06-01
 | **管辖地** | 决定**地方性法规 + 地方标准**（社平、维修资金、契税执行、管辖法院）→ 多为 L3。*不问就套地方法规 = property 浙江教训* | 「涉及哪个省 / 市？（影响适用的地方法规与标准）」 |
 | **时间线** | 决定**适用法律版本**（新法 / 旧法）、**时效**、期限是否届满 → 多为 L2。*2024 前后公司法不同、民法典前后不同* | 「关键事件发生在什么时间？（影响适用版本与时效）」 |
 | **主体** | 决定**资格 / 适格 / 责任方式**（自然人 / 法人 / 个体户、消费者 / 经营者、劳动者 / 用人单位、一人公司） | 「涉及哪些主体？各是个人还是公司？」 |
-| **金额** | 决定**管辖级别**、诉讼费、是否触发**重大利益升级**（接 [[non-lawyer-gate]] HARD #4）、补偿计算 | 「涉及金额大约多少？（影响管辖、费用与方案）」 |
+| **金额** | 决定**管辖级别**、诉讼费、是否触发**重大利益升级**（接 `cross-cutting/non-lawyer-gate.md` HARD #4）、补偿计算 | 「涉及金额大约多少？（影响管辖、费用与方案）」 |
 | **程序状态** | 决定**可用手段 + 紧迫性**、是否**已涉诉**（接 non-lawyer-gate HARD #5） | 「目前到哪一步？协商 / 已起诉 / 已开庭 / 已判决？」 |
+| **立场与底线**（合同/谈判必查） | 决定**代表哪一方利益**（甲方/乙方、雇主/员工、发包方/承包方）以及**必守底线 vs 可退让项**（防中立空话或误伤己方） | 「本次代表哪一方？哪些条款属于不可让步底线，哪些可作为谈判筹码？」 |
 
 ## 2. 三态标注规则
 
@@ -75,8 +77,8 @@ last_reviewed: 2026-06-01
 
 ## 5. 依赖方向 + 与闸门②的数据流（钉死 · 防环）
 
-- **上游依赖**：本文件 depends_on [[non-lawyer-gate]]——unknown 不可补时调其 provisional mode。
-- **对闸门②的供给**：确认后的**管辖地 / 时间线**是 [[web-research-gate]] 构造精准 query 的输入（查「杭州·契税」需城市、查适用法律需时间）。
+- **上游依赖**：本文件 depends_on `cross-cutting/non-lawyer-gate.md`——unknown 不可补时调其 provisional mode。
+- **对闸门②的供给**：确认后的**管辖地 / 时间线**是 `verification/web-research-gate.md` 构造精准 query 的输入（查地方标准需确认城市、查适用法律需确认时间）。
   > ⚠️ 这是**运行时数据流**（由 `gates` 编排传递），**不是**概念依赖——web-research-gate 的依赖仍是 volatility + source-tags，装配图无新增边、无环。
 
 ## 6. 正例 / 反例（v1.0 实锚）
@@ -101,4 +103,4 @@ last_reviewed: 2026-06-01
 
 ---
 
-*draft v0.1 · last_reviewed 2026-06-01 — cross-cutting/grill-framework.md*
+*active v2.0.0 · last_reviewed 2026-12-14 — cross-cutting/grill-framework.md*

@@ -45,7 +45,7 @@
 | 技能 | 核心定位与工作流 | 适用场景 | 亮点约束与边界说明 |
 | :--- | :--- | :--- | :--- |
 | [`equity-research-report`](skills/equity-research-report/SKILL.md) | 可复现的个股深度研究流程，设 5 道阶段关卡：证券身份核验、带时点证据表、财务/护城河/反向 DCF 与催化剂分析、按需运行的本标的股价情景预测与回测、结论先行的中文 Markdown + 图表 + A4 PDF 交付。 | 个股基本面深研、长线竞争格局分析、指定窗口情景预测与研究报告 | 仅作深度研究与情景分析，绝不提供投资建议、收益保证或自动交易；未要求预测时不附带价格预测。独立可用，若环境已装可选配套辅助 CLI 可按技能说明自动增强。 |
-| [`china-legal-optimized`](skills/china-legal-optimized/SKILL.md) | 覆盖中国大陆七大法务领域（商业/租赁/服务合同、劳动人事含 `N`/`2N`/`N+1` 计算、知识产权、公司治理、民事诉讼、个人家庭/房产/消费维权、物业管理与业委会）的三层合同审核（8 要素检查 → 🔴/🟡/🟢 风险评级 → 逐条改写）与维权指引。 | 商业合同审阅、法律条款排雷、法定流程与维权清单梳理 | 仅作法律信息参考，不构成正式法律意见。内置非律师免责硬门禁、时效性法条与地方标准联网核验门（未核验项显式标注）及高风险/涉诉升级执业律师机制。 |
+| [`china-legal-optimized`](skills/china-legal-optimized/SKILL.md) | 中国大陆法务精简内核（v2.0.0 纯 MIT），覆盖九大领域（合同审查、劳动人事含 2025 司法解释二、AI/医疗数据合规与 SaMD/DPA、工程招投标与 2024–2025“背靠背”条款、公司治理、知识产权、民事诉讼、个人法务、物业管理），内置 5 项硬核 Gate Stamp、`.docx` 批注防篡改校验与 Python 3.9+ 确定性法律计算脚本。 | 企业合同审查、`.docx` 批注校验、`N`/`N+1`/`2N` 与逾期利息/法定期间计算、合规排雷 | 仅作法律信息参考，不构成正式法律意见。内置非律师免责硬门禁、多租户隔离公开源实时核验、严禁 AI 心算与静默改动 `.docx` 正文，以及高风险/涉诉升级执业律师机制。 |
 | [`destiny-matrix`](skills/destiny-matrix/SKILL.md) | 性格本位的多维深度解析框架（v3）：以荣格八维认知功能与 John Beebe 八原型为主语，配合 Python 确定性排盘脚本覆盖八字、紫微斗数与西方占星三维印证，经四判官独立校验后输出单文件 HTML 叙事成品。 | 结合人格结构与时间节律的深度个人剖析与关系动力学梳理 | 坚持“玄学辅证而非宿命预言”与反宿命禁词清单；强制使用 `scripts/cast_chart.py` 等脚本计算而非手算，并给出具体可操作成长路径。 |
 | [`cqi-plan-writer`](skills/cqi-plan-writer/SKILL.md) | 领域无关的持续质量改进（CQI）与事故复盘写作方法论，内置 4 套领域 Profile（Agent Skill、事故复盘、系统架构、业务流程），强制 8 元素问题追溯（`Signal → Impact → Root Cause → Fix → Verify → Before → After → Lessons Learned`）、置信度标注与 `0–1` 问题清单健康评分。 | 事故复盘（postmortem）、持续质量改进计划、系统与流程迭代追踪 | 回写强制全文重构（已完成项沉淀至附录而非打补丁堆叠）；要求直接查证源码与实跑结果而非盲信旧审计，并明确区分清单计分与实测可用率。 |
 | [`goalgen`](skills/goalgen/SKILL.md) | 纯规格编译器：通过 7 步闭锁流程（意图采集 → 角色绑定 → 跨 CLI 能力匹配校验 → 人工或对抗式 AI 确认门接线 → 模板填充 → 25 检查点自审 → 产出）把模糊任务编成紧凑一页纸与 19 字段可裁决 goal 契约。 | 多 CLI 协作或单 CLI 长程任务的规范化任务书与验收边界编排 | **纯生成器边界**：只产出 goal 契约，绝不亲自执行任务或拉起其他 CLI。每条验收标准强制采用 `criterion / verifier / threshold` 三元组，附带 `scripts/validate_data.py` 校验数据层。 |
@@ -129,7 +129,7 @@ jz-skills/
 │   └── verify_repo.py                      # 本地目录结构、frontmatter、链接、资产与隐私自检脚本
 ├── skills/
 │   ├── equity-research-report/             # 13 文件：SKILL.md + references/ (6) + modules/ (5) + templates/report.md
-│   ├── china-legal-optimized/              # 26 文件：SKILL.md + references/ (10) + cross-cutting/ (5) + verification/ (5) + 5 篇指南文档
+│   ├── china-legal-optimized/              # 27 文件：SKILL.md + references/ (11) + cross-cutting/ (5) + verification/ (5) + scripts/ (2) + tests/ (1) + 2 篇文档
 │   ├── destiny-matrix/                     # 45 文件：SKILL.md + scripts/ (7) + references/ (15) + memory/ (6) + tests/ (3) + _archive/v1/ (11) + 2 篇文档
 │   ├── cqi-plan-writer/                    # 11 文件：SKILL.md + references/ (8：4 套 Profile、评分、信号与同步) + templates/ (2)
 │   ├── goalgen/                            # 11 文件：SKILL.md + data/ (6) + references/ (2) + scripts/validate_data.py + tests/test_required.py
