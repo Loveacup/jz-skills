@@ -1,0 +1,94 @@
+filters: 'type == "project"'
+
+formulas:
+  entity_label: 'if(entity == "alpha", "Alpha Core", if(entity == "beta", "Beta Labs", entity))'
+  status_badge: 'if(status == "blocked", "🔴 Blocked", if(status == "active", "🟢 Active", if(status == "paused", "⏸ Paused", if(status == "done", "✅ Done", "📦 Archived"))))'
+  blocker_count: 'if(blockers, list(blockers).length, 0)'
+  collection_display: 'if(collection_pct.isEmpty(), "TBD", collection_pct.toFixed(0) + "%")'
+  days_since_active: 'if(last_active, (today() - date(last_active)).days.round(0), "")'
+  is_stale_28d: 'if(status != "done" && status != "archived" && last_active, (today() - date(last_active)).days >= 28, false)'
+
+properties:
+  entity:
+    displayName: "Entity Slug"
+  formula.entity_label:
+    displayName: "Entity"
+  project_id:
+    displayName: "Project ID"
+  file.name:
+    displayName: "Project Page"
+  business_line:
+    displayName: "Business Line"
+  formula.status_badge:
+    displayName: "Status"
+  owner:
+    displayName: "Owner"
+  delivery_status:
+    displayName: "Delivery"
+  acceptance_status:
+    displayName: "Acceptance"
+  payment_status:
+    displayName: "Payment"
+  formula.collection_display:
+    displayName: "Collected"
+  formula.blocker_count:
+    displayName: "Blockers"
+  next_milestone:
+    displayName: "Next Milestone"
+  due_date:
+    displayName: "Due Date"
+  last_active:
+    displayName: "Last Active"
+  formula.days_since_active:
+    displayName: "Quiet Days"
+  formula.is_stale_28d:
+    displayName: "Stale (>=28d)"
+
+views:
+  - type: table
+    name: "Portfolio by Entity"
+    groupBy:
+      property: entity
+      direction: ASC
+    order:
+      - project_id
+      - file.name
+      - business_line
+      - formula.status_badge
+      - owner
+      - delivery_status
+      - payment_status
+      - next_milestone
+      - last_active
+  - type: table
+    name: "Blocked & Stale (>=28d) Priority"
+    filters:
+      or:
+        - 'status == "blocked"'
+        - 'if(blockers, list(blockers).length > 0, false)'
+        - 'status != "done" && status != "archived" && last_active && (today() - date(last_active)).days >= 28'
+    order:
+      - formula.entity_label
+      - project_id
+      - file.name
+      - formula.status_badge
+      - formula.blocker_count
+      - blockers
+      - owner
+      - formula.days_since_active
+      - formula.is_stale_28d
+  - type: table
+    name: "Delivery x Acceptance x Payment Matrix"
+    filters:
+      not:
+        - 'status == "archived"'
+    order:
+      - formula.entity_label
+      - project_id
+      - file.name
+      - delivery_status
+      - acceptance_status
+      - payment_status
+      - formula.collection_display
+      - due_date
+      - next_milestone

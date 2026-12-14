@@ -20,6 +20,7 @@ EXPECTED_SKILLS: Tuple[str, ...] = (
     "china-legal-optimized",
     "cqi-plan-writer",
     "destiny-matrix",
+    "dual-link-pm",
     "equity-research-report",
     "expert-learning-guide",
     "goalgen",
@@ -274,7 +275,7 @@ def check_docs_and_assets(repo_root: Path) -> Tuple[List[str], int]:
 
 
 def check_skills_layout(repo_root: Path) -> List[str]:
-    """Ensure skills/ contains exactly the 8 expected skill directories."""
+    """Ensure skills/ contains exactly the 9 expected skill directories."""
     errors: List[str] = []
     skills_dir = repo_root / "skills"
     if not skills_dir.is_dir():
@@ -584,7 +585,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         status = "PASS" if report["ok"] else "FAIL"
         print(
             f"[{status}] docs_assets={report['docs_and_assets_checked']} "
-            f"skills={report['skills_checked']}/8 "
+            f"skills={report['skills_checked']}/{len(EXPECTED_SKILLS)} "
             f"md_files={report['markdown_files_checked']} "
             f"links={report['relative_links_checked']} "
             f"files_scanned={report['files_scanned']} "

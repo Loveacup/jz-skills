@@ -1,34 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-labelledby="banner-title banner-desc">
 <title id="banner-title">jz-skills</title>
-<desc id="banner-desc">Wordmark jz-skills with the line "Curated, framework-agnostic AI agent skills" and three labels: 8 curated skills, 5 companion repos, cherry-pick and run. On the right, eight skill folders in four colour-coded columns, one per domain; one folder is lifted out of its slot and carried along a dashed path into a terminal prompt.</desc>
+<desc id="banner-desc">Wordmark jz-skills with the line "Curated, framework-agnostic AI agent skills" and three labels: 9 curated skills, 5 companion repos, cherry-pick and run. On the right, nine skill folders in four colour-coded columns, one column per domain and one folder per skill; the green planning column holds three. One folder is lifted out of its slot and carried along a dashed path into a terminal prompt.</desc>
 <rect x="2" y="2" width="1276" height="336" rx="24" fill="#111827" stroke="#4B5563" stroke-width="2.5"/>
 <text x="62.0" y="110.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="88" font-weight="700" fill="#F9FAFB" text-anchor="start" id="b-word" letter-spacing="-2">jz-skills</text>
 <text x="66.0" y="170.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="44" font-weight="500" fill="#D1D5DB" text-anchor="start" id="b-sub1">Curated, framework-agnostic</text>
 <text x="66.0" y="222.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="44" font-weight="500" fill="#D1D5DB" text-anchor="start" id="b-sub2">AI agent skills</text>
 <rect id="chip-0" x="64" y="252" width="252" height="50" rx="25" fill="#0E2A22" stroke="#10B981" stroke-width="2.5"/>
-<text x="190.0" y="287.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="31" font-weight="600" fill="#10B981" text-anchor="middle" data-in="chip-0">8 curated skills</text>
+<text x="190.0" y="287.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="31" font-weight="600" fill="#10B981" text-anchor="middle" data-in="chip-0">9 curated skills</text>
 <rect id="chip-1" x="332" y="252" width="304" height="50" rx="25" fill="#0C2433" stroke="#38BDF8" stroke-width="2.5"/>
 <text x="484.0" y="287.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="31" font-weight="600" fill="#38BDF8" text-anchor="middle" data-in="chip-1">5 companion repos</text>
 <rect id="chip-2" x="652" y="252" width="282" height="50" rx="25" fill="#1F2937" stroke="#D1D5DB" stroke-width="2.5"/>
 <text x="793.0" y="287.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="31" font-weight="600" fill="#F9FAFB" text-anchor="middle" data-in="chip-2">cherry-pick &amp; run</text>
-<path d="M848 104 H862.36 L872.36 113.2 H894 Q900 113.2 900 119.2 V144 Q900 150 894 150 H848 Q842 150 842 144 V110 Q842 104 848 104 Z" fill="#2B2110" stroke="#F59E0B" stroke-width="3" stroke-linejoin="round"/>
-<path d="M848 182 H862.36 L872.36 191.2 H894 Q900 191.2 900 197.2 V222 Q900 228 894 228 H848 Q842 228 842 222 V188 Q842 182 848 182 Z" fill="#2B2110" stroke="#F59E0B" stroke-width="3" stroke-linejoin="round"/>
-<path d="M924 104 H938.36 L948.36 113.2 H970 Q976 113.2 976 119.2 V144 Q976 150 970 150 H924 Q918 150 918 144 V110 Q918 104 924 104 Z" fill="#0E2A22" stroke="#10B981" stroke-width="3" stroke-linejoin="round"/>
-<path d="M924 182 H938.36 L948.36 191.2 H970 Q976 191.2 976 197.2 V222 Q976 228 970 228 H924 Q918 228 918 222 V188 Q918 182 924 182 Z" fill="#0E2A22" stroke="#10B981" stroke-width="3" stroke-linejoin="round"/>
-<path d="M1000 104 H1014.36 L1024.3600000000001 113.2 H1046 Q1052 113.2 1052 119.2 V144 Q1052 150 1046 150 H1000 Q994 150 994 144 V110 Q994 104 1000 104 Z" fill="#231C3A" stroke="#A78BFA" stroke-width="3" stroke-linejoin="round"/>
-<path d="M1000 182 H1014.36 L1024.3600000000001 191.2 H1046 Q1052 191.2 1052 197.2 V222 Q1052 228 1046 228 H1000 Q994 228 994 222 V188 Q994 182 1000 182 Z" fill="#231C3A" stroke="#A78BFA" stroke-width="3" stroke-linejoin="round"/>
-<path d="M1076 104 H1090.36 L1100.36 113.2 H1122 Q1128 113.2 1128 119.2 V144 Q1128 150 1122 150 H1076 Q1070 150 1070 144 V110 Q1070 104 1076 104 Z" fill="none" stroke="#4B5563" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
-<path d="M1076 182 H1090.36 L1100.36 191.2 H1122 Q1128 191.2 1128 197.2 V222 Q1128 228 1122 228 H1076 Q1070 228 1070 222 V188 Q1070 182 1076 182 Z" fill="#2E1720" stroke="#FB7185" stroke-width="3" stroke-linejoin="round"/>
-<line x1="832" y1="159" x2="1138" y2="159" stroke="#374151" stroke-width="2"/>
-<line x1="832" y1="237" x2="1138" y2="237" stroke="#374151" stroke-width="2"/>
-<path d="M1102 46 H1116.36 L1126.36 55.2 H1148 Q1154 55.2 1154 61.2 V86 Q1154 92 1148 92 H1102 Q1096 92 1096 86 V52 Q1096 46 1102 46 Z" fill="#2E1720" stroke="#FB7185" stroke-width="3" stroke-linejoin="round"/>
-<path d="M1158 69.0 C1190 69.0 1200.0 104 1200.0 140" fill="none" stroke="#FB7185" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
-<path d="M1192.0 132 L1200.0 144 L1208.0 132" fill="none" stroke="#FB7185" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1150" y="150" width="100" height="86" rx="12" fill="#1F2937" stroke="#D1D5DB" stroke-width="2.5"/>
-<line x1="1151" y1="170" x2="1249" y2="170" stroke="#4B5563" stroke-width="2"/>
-<circle cx="1164" cy="160.5" r="3" fill="#4B5563"/>
-<circle cx="1175" cy="160.5" r="3" fill="#4B5563"/>
-<circle cx="1186" cy="160.5" r="3" fill="#4B5563"/>
-<path d="M1172 188 l14 11 l-14 11" fill="none" stroke="#F9FAFB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="1196" y1="211" x2="1220" y2="211" stroke="#F9FAFB" stroke-width="4" stroke-linecap="round"/>
+<path d="M856 84 H868.7 L878.7 92.4 H898 Q904 92.4 904 98.4 V120 Q904 126 898 126 H856 Q850 126 850 120 V90 Q850 84 856 84 Z" fill="#2B2110" stroke="#F59E0B" stroke-width="3" stroke-linejoin="round"/>
+<path d="M856 138 H868.7 L878.7 146.4 H898 Q904 146.4 904 152.4 V174 Q904 180 898 180 H856 Q850 180 850 174 V144 Q850 138 856 138 Z" fill="#2B2110" stroke="#F59E0B" stroke-width="3" stroke-linejoin="round"/>
+<path d="M926 84 H938.7 L948.7 92.4 H968 Q974 92.4 974 98.4 V120 Q974 126 968 126 H926 Q920 126 920 120 V90 Q920 84 926 84 Z" fill="#0E2A22" stroke="#10B981" stroke-width="3" stroke-linejoin="round"/>
+<path d="M926 138 H938.7 L948.7 146.4 H968 Q974 146.4 974 152.4 V174 Q974 180 968 180 H926 Q920 180 920 174 V144 Q920 138 926 138 Z" fill="#0E2A22" stroke="#10B981" stroke-width="3" stroke-linejoin="round"/>
+<path d="M926 192 H938.7 L948.7 200.4 H968 Q974 200.4 974 206.4 V228 Q974 234 968 234 H926 Q920 234 920 228 V198 Q920 192 926 192 Z" fill="#0E2A22" stroke="#10B981" stroke-width="3" stroke-linejoin="round"/>
+<path d="M996 84 H1008.7 L1018.7 92.4 H1038 Q1044 92.4 1044 98.4 V120 Q1044 126 1038 126 H996 Q990 126 990 120 V90 Q990 84 996 84 Z" fill="#231C3A" stroke="#A78BFA" stroke-width="3" stroke-linejoin="round"/>
+<path d="M996 138 H1008.7 L1018.7 146.4 H1038 Q1044 146.4 1044 152.4 V174 Q1044 180 1038 180 H996 Q990 180 990 174 V144 Q990 138 996 138 Z" fill="#231C3A" stroke="#A78BFA" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1066 84 H1078.7 L1088.7 92.4 H1108 Q1114 92.4 1114 98.4 V120 Q1114 126 1108 126 H1066 Q1060 126 1060 120 V90 Q1060 84 1066 84 Z" fill="none" stroke="#4B5563" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M1066 138 H1078.7 L1088.7 146.4 H1108 Q1114 146.4 1114 152.4 V174 Q1114 180 1108 180 H1066 Q1060 180 1060 174 V144 Q1060 138 1066 138 Z" fill="#2E1720" stroke="#FB7185" stroke-width="3" stroke-linejoin="round"/>
+<line x1="840" y1="132" x2="1124" y2="132" stroke="#374151" stroke-width="2"/>
+<line x1="840" y1="186" x2="1124" y2="186" stroke="#374151" stroke-width="2"/>
+<line x1="910" y1="240" x2="984" y2="240" stroke="#374151" stroke-width="2"/>
+<path d="M1090 28 H1102.7 L1112.7 36.4 H1132 Q1138 36.4 1138 42.4 V64 Q1138 70 1132 70 H1090 Q1084 70 1084 64 V34 Q1084 28 1090 28 Z" fill="#2E1720" stroke="#FB7185" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1142 49.0 C1190 49.0 1200.0 90 1200.0 126" fill="none" stroke="#FB7185" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+<path d="M1192.0 118 L1200.0 130 L1208.0 118" fill="none" stroke="#FB7185" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1150" y="136" width="100" height="86" rx="12" fill="#1F2937" stroke="#D1D5DB" stroke-width="2.5"/>
+<line x1="1151" y1="156" x2="1249" y2="156" stroke="#4B5563" stroke-width="2"/>
+<circle cx="1164" cy="146.5" r="3" fill="#4B5563"/>
+<circle cx="1175" cy="146.5" r="3" fill="#4B5563"/>
+<circle cx="1186" cy="146.5" r="3" fill="#4B5563"/>
+<path d="M1172 174 l14 11 l-14 11" fill="none" stroke="#F9FAFB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1196" y1="197" x2="1220" y2="197" stroke="#F9FAFB" stroke-width="4" stroke-linecap="round"/>
 </svg>

@@ -6,7 +6,7 @@
 
 **Curated, framework-agnostic AI agent skills you can cherry-pick into any CLI or IDE, one folder at a time.**
 
-[![Curated Skills: 8](https://img.shields.io/badge/Curated%20Skills-8-10B981.svg)](#curated-skills)
+[![Curated Skills: 9](https://img.shields.io/badge/Curated%20Skills-9-10B981.svg)](#curated-skills)
 [![Companion Repos: 5](https://img.shields.io/badge/Companion%20Repos-5-38BDF8.svg)](#companion-repos)
 [![License: MIT](https://img.shields.io/badge/License-MIT-64748B.svg)](LICENSE)
 
@@ -29,18 +29,18 @@ Every skill in this repository is built to run standalone across mainstream codi
 ## Ecosystem map
 
 <p align="center">
-  <img src="assets/ecosystem-map.svg" alt="Ecosystem map separating the 8 curated showcase skills inside jz-skills from the 5 independent public companion repositories" width="1100" />
+  <img src="assets/ecosystem-map.svg" alt="Ecosystem map separating the 9 curated showcase skills inside jz-skills from the 5 independent public companion repositories" width="1100" />
 </p>
 
-*Conceptual map: `jz-skills` hosts 8 self-contained domain skills under `skills/`, while 5 larger specialist toolkits live in their own independent public repositories with dedicated versioning and licenses.*
+*Conceptual map: `jz-skills` hosts 9 self-contained domain skills under `skills/`, while 5 larger specialist toolkits live in their own independent public repositories with dedicated versioning and licenses.*
 
-- **Inside `skills/` (8 curated skills)**: Domain-focused playbooks, guardrails, and lightweight helper scripts you can cherry-pick individually right from this repository.
+- **Inside `skills/` (9 curated skills)**: Domain-focused playbooks, guardrails, and lightweight helper scripts you can cherry-pick individually right from this repository.
 - **Independent companion repositories (5 public repos)**: Fast-evolving engineering, document-conversion, 3D-printing, and skill-governance toolkits graduated into standalone repositories so each ships its own CLI, tests, and release cadence.
 
 ---
 
 <a id="curated-skills"></a>
-## Curated skills (8)
+## Curated skills (9)
 
 | Skill | Focus & core workflow | Best for | Key boundaries & notes |
 | :--- | :--- | :--- | :--- |
@@ -49,6 +49,7 @@ Every skill in this repository is built to run standalone across mainstream codi
 | [`destiny-matrix`](skills/destiny-matrix/SKILL.md) | Character-first multi-dimensional analysis framework (v3) combining Jungian 8 cognitive functions and John Beebe's 8 archetypes with deterministic Python calculations across Chinese BaZi, Zi Wei Dou Shu, and Western astrology, plus a 4-panel self-audit and single-file HTML narrative output. | Structured personality-anchored life-rhythm analysis and relationship dynamics | Treats traditional systems as corroborating lenses rather than fatalistic prediction; enforces an anti-fatalism phrase check and requires Python calculation scripts (`scripts/cast_chart.py`) rather than hand calculation. |
 | [`cqi-plan-writer`](skills/cqi-plan-writer/SKILL.md) | Domain-agnostic Continuous Quality Improvement (CQI) and postmortem methodology with 4 specialized profiles (Agent Skills, Incidents, Systems, Processes), mandatory 8-element issue traceability (`Signal → Impact → Root Cause → Fix → Verify → Before → After → Lessons Learned`), confidence tagging, and `0–1` issue-backlog health scoring. | Postmortems, recurring defect tracking, and full-document quality plan revisions | Enforces full-document refactoring on updates (moving closed threads to an appendix instead of appending patches), requires live source/test verification over stale audits, and labels health scores strictly as issue-backlog scores. |
 | [`goalgen`](skills/goalgen/SKILL.md) | Pure specification compiler that turns vague multi-agent or single-CLI intent into an auditable goal contract through a 7-step fail-closed pipeline: intake, role binding, cross-CLI capability matching, human or adversarial AI confirmation gates, 25-checkpoint self-review, and compact one-page + 19-field schema emission. | Drafting verifiable multi-agent or single-CLI execution briefs with explicit acceptance triples | Pure generator: produces goal contracts only and never executes tasks or launches other CLIs. Requires `criterion / verifier / threshold` acceptance triples and includes `scripts/validate_data.py` to validate its JSON data layer. |
+| [`dual-link-pm`](skills/dual-link-pm/SKILL.md) | Lightweight multi-entity project portfolio system (v1.0.0 MIT) built on dual-linked Markdown (`INV-01` Single Source of Truth), orthogonal Delivery × Acceptance × Payment state decoupling (`INV-02`), an 18-field YAML frontmatter contract, native Obsidian Bases (`.base`) cross-entity views, non-reusable weekly decision/action IDs, and a zero-dependency Python 3.9+ validator & `init-entity` scaffolder. | Lean multi-entity project tracking, commercial delivery/acceptance/payment rollups, and Obsidian Bases dashboards | Enforces `null` for unverified dates/collection percentages (zero fabrication), 28-day staleness detection, single-writer assistant discipline, and three quantitative Phase-2 gates (`PM-GATE-01/02/03`) before adopting Plane, Vikunja, or Leantime. |
 | [`bookmark-organizer`](skills/bookmark-organizer/SKILL.md) | Archival browser bookmark curation built on a 3-layer actionability ontology—**Workbench** (daily access), **Library** (searchable references), and **Strata** (historical eras)—delivering a re-importable Chrome Bookmarks JSON, aggregate governance report, and full delete/rename ledgers. | Curating years of accumulated browser bookmarks without losing history | Read-only source handling, exact input-to-output URL conservation, global-context judgment (no chunked classification), structural caps (depth `<= 3`, folder `<= 50`, zero "Misc" buckets, emptied inbox), and aggregate-only reporting for sensitive folders. |
 | [`blip-transfer`](skills/blip-transfer/SKILL.md) | macOS file transfer workflow for the installed Blip desktop app via an unofficial, version-checked local headless RPC CLI (supporting new regular-file sends even while the Mac screen is locked) plus a separate unlocked-session Swift GUI helper and shared device/contact reconciliation. | Authorized file sends through Blip on macOS from skill-aware CLIs | **macOS Blip desktop app only.** Built-in privacy and safety hard gates: personal device inventories stay in private local storage (`~/.agents/private/blip-transfer/devices.json`), unknown entries require human kind + ownership confirmation, every send requires fresh per-request authorization, and unsupported sandboxes fail closed without bypass. |
 | [`expert-learning-guide`](skills/expert-learning-guide/SKILL.md) | Adaptive professional Q&A, concept explanation, and structured tutoring that calibrates depth, concrete examples, misconception boundaries, and optional single-question active recall to the user's actual task and background. | Learning an unfamiliar domain, clarifying complex mechanisms, or guided practice | Single-file, zero-dependency skill. Treats clear understanding as a complete outcome without forcing 30-day curricula or quizzes, distinguishes facts from inferences, and flags high-risk medical/legal/financial boundaries clearly. |
@@ -105,7 +106,7 @@ cp -R "skills/${SKILL_NAME}" "${TARGET_REPO}/.agents/skills/${SKILL_NAME}"
 
 ### 3. Optional skill-specific dependencies
 
-- Most skills are pure Markdown workflows or use Python 3 standard library only (`expert-learning-guide`, `china-legal-optimized`, `cqi-plan-writer`, `goalgen`, `bookmark-organizer`).
+- Most skills are pure Markdown workflows or use Python 3 standard library only (`expert-learning-guide`, `china-legal-optimized`, `cqi-plan-writer`, `goalgen`, `dual-link-pm`, `bookmark-organizer`).
 - `destiny-matrix` uses optional Python calculation packages (`lunar_python`, `iztro-py`, `pyswisseph`, `geonamescache`, `timezonefinder`) documented in `skills/destiny-matrix/SKILL.md`.
 - `blip-transfer` requires macOS with the Blip desktop app installed and one-time private inventory initialization (`python3 skills/blip-transfer/scripts/inventory.py init`).
 - Where a skill supports optional companion helper CLIs (such as structured decision-card or PDF/Markdown tooling), it detects and uses them automatically when present on `$PATH` while remaining usable standalone without them.
@@ -124,7 +125,7 @@ Detailed per-skill file inventories, the v1-to-v2 restructuring notes, and a rea
 jz-skills/
 ├── assets/
 │   ├── banner.svg                          # Hero banner
-│   └── ecosystem-map.svg                   # 8 showcase skills + 5 companion repos map
+│   └── ecosystem-map.svg                   # 9 showcase skills + 5 companion repos map
 ├── scripts/
 │   └── verify_repo.py                      # Local layout, frontmatter, link, asset, and privacy verifier
 ├── skills/
@@ -133,6 +134,7 @@ jz-skills/
 │   ├── destiny-matrix/                     # 45 files: SKILL.md + scripts/ (7) + references/ (15) + memory/ (6) + tests/ (3) + _archive/v1/ (11) + 2 docs
 │   ├── cqi-plan-writer/                    # 11 files: SKILL.md + references/ (8: 4 profiles, scoring, signals, sync) + templates/ (2)
 │   ├── goalgen/                            # 11 files: SKILL.md + data/ (6) + references/ (2) + scripts/validate_data.py + tests/test_required.py
+│   ├── dual-link-pm/                       # 18 files: SKILL.md + references/ (2) + templates/ (4) + examples/starter-vault/ (9) + scripts/validate_pm_vault.py + tests/test_dual_link_pm.py
 │   ├── bookmark-organizer/                 # 4 files: SKILL.md + scripts/bookmark-cli.py + references/ (2)
 │   ├── blip-transfer/                      # 13 files: SKILL.md + scripts/ (5: blip-rpc.py, inventory.py, annotate.py, blip.swift, verified-builds.json) + references/ (5) + tests/ (2)
 │   └── expert-learning-guide/              # 1 file: self-contained SKILL.md
