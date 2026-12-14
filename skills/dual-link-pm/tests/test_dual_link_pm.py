@@ -720,6 +720,373 @@ class TestRedTeamRegressions(unittest.TestCase):
         )
 
 
+ZH_LEDGER_HEAD = (
+    "---\ntitle: 示例行动项台账\ntype: tracker\n---\n\n"
+    "| 全局ID | 事项 | 负责人 | 状态 |\n|:--|:--|:--|:--|\n"
+)
+
+
+class TestV101Bilingual(unittest.TestCase):
+    """v1.0.1: bilingual state enums, Chinese ledgers, prefix-less IDs, empty frontmatter, zh scaffolding."""
+
+    def setUp(self) -> None:
+        self._td = tempfile.TemporaryDirectory()
+        self.tmp = Path(self._td.name)
+
+    def tearDown(self) -> None:
+        self._td.cleanup()
+
+    def _validate(self, vault: Path, *extra: str) -> Tuple[int, Dict]:
+        rc, out, err = run_cli(["validate", str(vault), "--today", "2026-12-14", "--json", *extra])
+        return rc, json.loads(out) if out else {"stderr": err}
+
+    def _zh_states(self) -> Dict[str, Optional[str]]:
+        return {"delivery_status": "交付中", "acceptance_status": "未验收", "payment_status": "未开票"}
+
+    def test_locale_enums_mixing_and_enforcement(self) -> None:
+        v_zh = make_minimal_vault(self.tmp / "zh", project_md=make_project_md(self._zh_states()))
+        for extra in ((), ("--locale", "auto"), ("--locale", "zh")):
+            rc, data = self._validate(v_zh, *extra)
+            self.assertEqual(rc, 0, data)
+            self.assertEqual(data["project_count"], 1)
+        rc_en, data_en = self._validate(v_zh, "--locale", "en")
+        self.assertEqual(rc_en, 1)
+        self.assertEqual(data_en["error_count"], 3)
+
+        v_en = make_minimal_vault(self.tmp / "en")
+        self.assertEqual(self._validate(v_en, "--locale", "en")[0], 0)
+        rc_zh, data_zh = self._validate(v_en, "--locale", "zh")
+        self.assertEqual(rc_zh, 1)
+        self.assertTrue(all("--locale zh is enforced" in e for e in data_zh["errors"]), data_zh)
+
+        for loc in ("auto", "en", "zh"):
+            v_mix = make_minimal_vault(
+                self.tmp / f"mix_{loc}", project_md=make_project_md({"payment_status": "未开票"})
+            )
+            rc_mix, data_mix = self._validate(v_mix, "--locale", loc)
+            self.assertEqual(rc_mix, 1)
+            self.assertTrue(any("mixed-language" in e for e in data_mix["errors"]), data_mix)
+
+        # auto allows different pages to each be pure en or pure zh; forced locales reject the other page
+        v_both = make_minimal_vault(self.tmp / "both")
+        zh_page = make_project_md({"project_id": "ALP-PRJ-002", **self._zh_states()})
+        (v_both / "alpha" / "10_projects" / "ALP-PRJ-002_Zh.md").write_text(zh_page, encoding="utf-8")
+        rc_b, data_b = self._validate(v_both)
+        self.assertEqual(rc_b, 0, data_b)
+        self.assertEqual(data_b["project_count"], 2)
+        self.assertEqual(self._validate(v_both, "--locale", "en")[0], 1)
+        self.assertEqual(self._validate(v_both, "--locale", "zh")[0], 1)
+
+        for bad in ("已完成", "交付", "Delivered"):
+            v_bad = make_minimal_vault(self.tmp / f"bad_{bad}", project_md=make_project_md({"delivery_status": bad}))
+            self.assertEqual(self._validate(v_bad)[0], 1, bad)
+        rc_loc, _, _ = run_cli(["validate", str(v_en), "--locale", "fr", "--json"])
+        self.assertEqual(rc_loc, 2)
+
+    def test_chinese_ledger_prefixless_ids_placeholders_and_duplicates(self) -> None:
+        proj_dir = Path("alpha") / "10_projects"
+        ledger = ZH_LEDGER_HEAD + (
+            "| 26W30-A01 | 示例事项 | 示例负责人 | 进行中，转 26W31-A01 |\n"
+            "| `26W31-A01` | 示例事项 | 示例负责人 | 进行中 |\n"
+            "| ALPHA-26W31-D01 | 示例决策 | 示例负责人 | 已定 |\n"
+            "| 26Wnn-Dxx | 占位符 | — | — |\n"
+            "- 26W32-A02 列表项\n"
+        )
+        v = make_minimal_vault(self.tmp / "zh_ledger")
+        (v / proj_dir / "00_示例行动项台账.md").write_text(ledger, encoding="utf-8")
+        rc, data = self._validate(v)
+        self.assertEqual(rc, 0, data)
+        self.assertEqual(data["action_ids_checked"], 1 + 4)  # default English ledger row + four real IDs
+
+        for idx, name in enumerate(("示例追踪台账.md", "示例行动台账.md", "示例决策台账.md")):
+            dup = ZH_LEDGER_HEAD + "| 26W30-A01 | 甲 | — | — |\n| 26W30-A01 | 乙 | — | — |\n"
+            vd = make_minimal_vault(self.tmp / f"dup_{idx}")
+            (vd / proj_dir / name).write_text(dup, encoding="utf-8")
+            rc_d, data_d = self._validate(vd)
+            self.assertEqual(rc_d, 1, name)
+            self.assertTrue(any("duplicate global action/decision ID '26W30-A01'" in e for e in data_d["errors"]))
+
+        # Cross-file duplicate between a Chinese ledger and the English ledger
+        vx = make_minimal_vault(self.tmp / "dup_cross")
+        (vx / proj_dir / "00_示例行动项台账.md").write_text(
+            ZH_LEDGER_HEAD + "| ALP-26W50-A01 | 重复 | — | — |\n", encoding="utf-8"
+        )
+        self.assertEqual(self._validate(vx)[0], 1)
+
+        for idx, bad in enumerate(("26W00-A01", "26W54-D01", "26W10-A00")):
+            vb = make_minimal_vault(self.tmp / f"wk_{idx}")
+            (vb / proj_dir / "00_示例行动项台账.md").write_text(
+                ZH_LEDGER_HEAD + f"| {bad} | 越界 | — | — |\n", encoding="utf-8"
+            )
+            self.assertEqual(self._validate(vb)[0], 1, bad)
+
+    def test_action_id_regex_does_not_match_dates_urls_or_versions(self) -> None:
+        def ids(text: str) -> List[str]:
+            return [item[1] for item in validate_pm_vault._find_action_ids(text)]
+
+        negatives = (
+            "2026W50-A01",
+            "https://example.com/26W50-A01",
+            "v1.26W50-A01",
+            "26W50-A01.5",
+            "26W50-A01-extra",
+            "lower-26W50-A01",
+            "x26W50-A01",
+            "26W50-A01x",
+            "26Wnn-Axx",
+            "YYWnn-Dxx",
+            "2026-12-14",
+            "a=26W50-A01",
+            "https://x.io/26W50-A01",
+            "26W50-A01-x",
+        )
+        for text in negatives:
+            self.assertEqual(ids(text), [], text)
+        for text, expected in (
+            ("决策 26W50-D01。", ["26W50-D01"]),
+            ("(26W50-A02)", ["26W50-A02"]),
+            ("`ALPHA-26W50-A03`", ["ALPHA-26W50-A03"]),
+            ("转26W31-A01", ["26W31-A01"]),
+            ("see 26W50-A04.", ["26W50-A04"]),
+            ("BETA-26W50-A01", ["BETA-26W50-A01"]),
+            # Prefixed IDs keep v1.0.0 word-boundary detection, so they are still validated in these contexts
+            ("ID:ALP-26W99-A01", ["ALP-26W99-A01"]),
+            ("#ALP-26W00-A01", ["ALP-26W00-A01"]),
+            ("ALP-26W50-A01/ALP-26W99-A02", ["ALP-26W50-A01", "ALP-26W99-A02"]),
+            ("a=ALP-26W99-A01", ["ALP-26W99-A01"]),
+            ("?q=ALP-26W99-A01", ["ALP-26W99-A01"]),
+            ("ALP-26W99-A01-x", ["ALP-26W99-A01"]),
+            ("ALP-26W99-A01.v2", ["ALP-26W99-A01"]),
+            ("https://x.io/ALP-26W50-A01", ["ALP-26W50-A01"]),
+        ):
+            self.assertEqual(ids(text), expected, text)
+
+    def test_prefixed_ids_in_any_context_fail_week_check(self) -> None:
+        for idx, text in enumerate(
+            (
+                "ID:ALP-26W99-A01",
+                "#ALP-26W00-A01",
+                "ALP-26W50-A01/ALP-26W99-A02",
+                "a=ALP-26W99-A01",
+                "?q=ALP-26W99-A01",
+                "ALP-26W99-A01-x",
+                "ALP-26W99-A01.v2",
+                "https://x.io/ALP-26W99-A01",
+            )
+        ):
+            v = make_minimal_vault(self.tmp / f"ctx_{idx}")
+            (v / "示例纪要.md").write_text(f"# 示例纪要\n\n参考 {text}\n", encoding="utf-8")
+            rc, data = self._validate(v)
+            self.assertEqual(rc, 1, text)
+            self.assertTrue(any("invalid ISO week" in e for e in data["errors"]), (text, data["errors"]))
+
+    def test_prefixless_id_unique_vault_wide_and_distinct_from_prefixed(self) -> None:
+        # Same prefix-less ID in two entities' ledgers is a duplicate (vault-wide scope)
+        v = make_minimal_vault(self.tmp / "bare_cross")
+        (v / "alpha" / "10_projects" / "00_示例行动项台账.md").write_text(
+            ZH_LEDGER_HEAD + "| 26W30-A01 | 甲 | — | — |\n", encoding="utf-8"
+        )
+        beta_dir = v / "beta" / "10_projects"
+        beta_dir.mkdir(parents=True)
+        (beta_dir / "00_示例行动项台账.md").write_text(
+            ZH_LEDGER_HEAD + "| 26W30-A01 | 乙 | — | — |\n", encoding="utf-8"
+        )
+        rc, data = self._validate(v)
+        self.assertEqual(rc, 1)
+        self.assertTrue(any("duplicate global action/decision ID '26W30-A01'" in e for e in data["errors"]))
+
+        # Prefixed and prefix-less spellings are different IDs
+        v2 = make_minimal_vault(self.tmp / "bare_vs_prefixed")
+        (v2 / "alpha" / "10_projects" / "00_示例行动项台账.md").write_text(
+            ZH_LEDGER_HEAD + "| 26W50-A01 | 甲 | — | — |\n", encoding="utf-8"
+        )
+        rc2, data2 = self._validate(v2)
+        self.assertEqual(rc2, 0, data2)
+        self.assertEqual(data2["action_ids_checked"], 2)
+
+    def test_non_string_state_values_report_errors_without_crash(self) -> None:
+        for idx, (field, value) in enumerate(
+            (
+                ("delivery_status", "[交付中]"),
+                ("acceptance_status", "\n  a: b"),
+                ("payment_status", "3"),
+                ("delivery_status", "null"),
+                ("status", "[active]"),
+                ("status", "\n  a: b"),
+            )
+        ):
+            v = make_minimal_vault(self.tmp / f"nonstr_{idx}", project_md=make_project_md({field: value}))
+            rc, out, err = run_cli(["validate", str(v), "--today", "2026-12-14", "--json"])
+            self.assertEqual(rc, 1, (field, value, err))
+            self.assertNotIn("Traceback", err)
+            errors = json.loads(out)["errors"]
+            self.assertTrue(any(f"'{field}'" in e for e in errors), (field, value, errors))
+
+    def test_tab_only_blank_lines_match_space_blank_lines_and_tab_indent_fails(self) -> None:
+        for blank in ("   ", "\t", " \t "):
+            parsed = validate_pm_vault.parse_yaml_mapping(f"a: 1\n{blank}\nb: 2\n")
+            self.assertEqual(parsed, {"a": 1, "b": 2}, repr(blank))
+            fm, _, _ = validate_pm_vault.extract_frontmatter(f"---\n{blank}\n---\nbody\n")
+            self.assertEqual(fm, {}, repr(blank))
+        for bad in ("a:\n\tb: 1\n", "\ta: 1\n", "a: 1\n \tb: 2\n"):
+            with self.assertRaises(validate_pm_vault.YamlParseError):
+                validate_pm_vault.parse_yaml_mapping(bad)
+        v = make_minimal_vault(self.tmp / "tab_fm")
+        (v / "示例纪要.md").write_text("---\n\t\n---\n正文\n", encoding="utf-8")
+        self.assertEqual(self._validate(v)[0], 0)
+        (v / "示例纪要2.md").write_text("---\ntitle: x\n\tkey: v\n---\n正文\n", encoding="utf-8")
+        rc, data = self._validate(v)
+        self.assertEqual(rc, 1)
+        self.assertTrue(any("tab indentation" in e for e in data["errors"]), data)
+
+    def test_project_lookalike_filenames_with_empty_or_missing_header_fail_closed(self) -> None:
+        names = ("alp-PRJ-001_x.md", "ABCDEFGHI-PRJ-001_x.md", "ALP-PRJ-X_x.md", "A-PRJ-001_x.md", "示例-PRJ-001_x.md")
+        for idx, name in enumerate(names):
+            for jdx, header in enumerate(("---\n---\n", "---\n# type: project\n---\n")):
+                v = make_minimal_vault(self.tmp / f"look_{idx}_{jdx}")
+                (v / "alpha" / "10_projects" / name).write_text(header + "# x\n", encoding="utf-8")
+                rc, data = self._validate(v)
+                self.assertEqual(rc, 1, (name, header))
+                self.assertTrue(any("empty YAML frontmatter" in e for e in data["errors"]), (name, data))
+            vm = make_minimal_vault(self.tmp / f"look_missing_{idx}")
+            (vm / "alpha" / "10_projects" / name).write_text("# x\n", encoding="utf-8")
+            rc_m, data_m = self._validate(vm)
+            self.assertEqual(rc_m, 1, name)
+            self.assertTrue(any("missing YAML frontmatter" in e for e in data_m["errors"]), (name, data_m))
+
+    def test_ledger_type_protection_for_chinese_names(self) -> None:
+        path = Path("示例行动项台账.md")
+        for protected in ("project", "project_index", "governance", "note"):
+            self.assertFalse(validate_pm_vault._is_ledger_file(path, {"type": protected}), protected)
+        self.assertTrue(validate_pm_vault._is_ledger_file(path, {"type": "tracker"}))
+        self.assertTrue(validate_pm_vault._is_ledger_file(path, {}))
+        self.assertTrue(validate_pm_vault._is_ledger_file(path, None))
+        self.assertFalse(validate_pm_vault._is_ledger_file(Path("示例会议纪要.md"), {}))
+        self.assertTrue(validate_pm_vault._is_ledger_file(Path("00_Action_Ledger.md"), None))
+
+        # A governance page named like a ledger must not register duplicate definitions
+        v = make_minimal_vault(self.tmp / "gov")
+        (v / "alpha" / "10_projects" / "00_行动项台账规范.md").write_text(
+            "---\ntype: governance\n---\n| 26W30-A01 | 示例 |\n| 26W30-A01 | 示例 |\n", encoding="utf-8"
+        )
+        rc, data = self._validate(v)
+        self.assertEqual(rc, 0, data)
+        self.assertEqual(data["action_ids_checked"], 1)
+
+    def test_empty_frontmatter_note_passes_but_project_and_base_fail_closed(self) -> None:
+        proj_dir = Path("alpha") / "10_projects"
+        for idx, header in enumerate(("---\n---\n", "---\n\n   \n---\n", "---\n# 注释\n---\n")):
+            v = make_minimal_vault(self.tmp / f"note_{idx}")
+            (v / "示例纪要.md").write_text(header + "# 示例纪要\n\n正文。\n", encoding="utf-8")
+            rc, data = self._validate(v)
+            self.assertEqual(rc, 0, data)
+            self.assertEqual(data["project_count"], 1)
+
+            vp = make_minimal_vault(self.tmp / f"proj_{idx}")
+            (vp / proj_dir / "ALPHA-PRJ-002_示例项目.md").write_text(header + "# 示例项目\n", encoding="utf-8")
+            rc_p, data_p = self._validate(vp)
+            self.assertEqual(rc_p, 1)
+            self.assertTrue(any("empty YAML frontmatter" in e for e in data_p["errors"]), data_p)
+
+        for idx, base_text in enumerate(("", "\n\n", "# 仅注释\n", "- a\n- b\n", "plain scalar\n")):
+            vb = make_minimal_vault(self.tmp / f"base_{idx}")
+            (vb / "00_Empty.base").write_text(base_text, encoding="utf-8")
+            rc_b, data_b = self._validate(vb)
+            self.assertEqual(rc_b, 1, repr(base_text))
+            self.assertTrue(any("00_Empty.base: YAML parse error" in e for e in data_b["errors"]), data_b)
+
+        for idx, bad in enumerate(("---\nkey: [unclosed\n---\n", "---\n\tkey: v\n---\n", "---\n- a\n---\n")):
+            vn = make_minimal_vault(self.tmp / f"badyaml_{idx}")
+            (vn / "示例纪要.md").write_text(bad + "正文\n", encoding="utf-8")
+            rc_n, data_n = self._validate(vn)
+            self.assertEqual(rc_n, 1, bad)
+            self.assertTrue(any("frontmatter YAML parse error" in e for e in data_n["errors"]), data_n)
+
+        # Unterminated header still fails closed
+        vu = make_minimal_vault(self.tmp / "unterminated")
+        (vu / "示例纪要.md").write_text("---\n\n正文\n", encoding="utf-8")
+        self.assertEqual(self._validate(vu)[0], 1)
+
+    def test_init_entity_zh_scaffold_validates_and_projects_dir(self) -> None:
+        vault = self.tmp / "zh_vault"
+        vault.mkdir()
+        base_args = ["init-entity", str(vault), "--entity", "alpha_zh", "--prefix", "ALPHA", "--display-name", "XX企业"]
+        rc_dry, out_dry, _ = run_cli(base_args + ["--lang", "zh", "--dry-run", "--json"])
+        self.assertEqual(rc_dry, 0, out_dry)
+        d_dry = json.loads(out_dry)
+        self.assertEqual(d_dry["projects_dir"], "10_项目")
+        self.assertEqual(len(d_dry["planned"]), 4)
+        self.assertEqual(list(vault.iterdir()), [])
+
+        rc, out, _ = run_cli(base_args + ["--lang", "zh", "--json"])
+        self.assertEqual(rc, 0, out)
+        created = json.loads(out)["created"]
+        self.assertIn("alpha_zh/10_项目/00_行动项台账.md", created)
+        self.assertIn("alpha_zh/10_项目/00_项目总表.md", created)
+        self.assertTrue(any(p.endswith(".base") for p in created))
+
+        # Fill a real Chinese project page from the skeleton; the vault must validate in zh and auto
+        proj = vault / "alpha_zh" / "10_项目" / "ALPHA-PRJ-001_示例项目.md"
+        proj.write_text(
+            make_project_md(
+                {"entity": "alpha_zh", "project_id": "ALPHA-PRJ-001", **self._zh_states()},
+                body="\n# 示例项目\n\n[[00_项目总表]] · [[00_行动项台账]]\n",
+            ),
+            encoding="utf-8",
+        )
+        for extra in ((), ("--locale", "zh")):
+            rc_v, data_v = self._validate(vault, "--check-links", *extra)
+            self.assertEqual(rc_v, 0, data_v)
+            self.assertEqual(data_v["project_count"], 1)
+            self.assertEqual(data_v["base_files_checked"], 1)
+
+        rc_dup, out_dup, _ = run_cli(base_args + ["--lang", "zh", "--json"])
+        self.assertEqual(rc_dup, 1)
+        self.assertEqual(len(json.loads(out_dup)["conflicts"]), 4)
+
+        # Custom single-segment projects dir, and default en keeps the v1.0.0 layout
+        rc_c, out_c, _ = run_cli(
+            ["init-entity", str(vault), "--entity", "beta", "--prefix", "BETA", "--display-name", "Beta",
+             "--projects-dir", "20_交付项目", "--json"]
+        )
+        self.assertEqual(rc_c, 0, out_c)
+        self.assertTrue((vault / "beta" / "20_交付项目" / "00_Action_Ledger.md").is_file())
+        rc_e, out_e, _ = run_cli(
+            ["init-entity", str(vault), "--entity", "gamma", "--prefix", "GAM", "--display-name", "Gamma", "--dry-run", "--json"]
+        )
+        self.assertEqual(json.loads(out_e)["planned"][0], "gamma/10_projects/00_Project_Index.md")
+        self.assertEqual(self._validate(vault, "--check-links")[0], 0)
+
+    def test_init_entity_rejects_unsafe_projects_dir(self) -> None:
+        vault = self.tmp / "pd_vault"
+        vault.mkdir()
+        bad_values = (
+            "", " ", "a/b", "a\\b", "..", "a..b", "../x", ".hidden", "x.", " lead", "trail ",
+            "a\x00b", "a\nb", "a\tb", "a\u2215b", "a\uff0fb", "a\u29f8b", "a\u2044b", "a\uff3cb",
+            "a\u200bb", "a\u2028b", "a:b", "a|b", "x" * 65,
+            "a\u3000b", "a b", "\u2025", "\uff0e\uff0e", "a\u2100b", "\uff41", "CON", "con", "nul.txt",
+            "Aux", "COM1", "lpt9.md", "PRN.tar.gz",
+        )
+        for idx, bad in enumerate(bad_values):
+            self.assertIsNotNone(validate_pm_vault._validate_projects_dir(bad), repr(bad))
+            rc, code_out = validate_pm_vault.run_init_entity(
+                vault, f"ent{idx}", "ENT", "Ent", dry_run=False, lang="zh", projects_dir_name=bad
+            )
+            self.assertEqual(rc, 2, repr(bad))
+        rc_cli, _, _ = run_cli(
+            ["init-entity", str(vault), "--entity", "ent", "--prefix", "ENT", "--display-name", "Ent",
+             "--projects-dir", "../escape", "--json"]
+        )
+        self.assertEqual(rc_cli, 2)
+        rc_lang, _, _ = run_cli(
+            ["init-entity", str(vault), "--entity", "ent", "--prefix", "ENT", "--display-name", "Ent", "--lang", "fr"]
+        )
+        self.assertEqual(rc_lang, 2)
+        self.assertEqual(list(vault.iterdir()), [])
+        for good in ("10_项目", "projects", "20_交付项目", "a.b", "CONSOLE", "COM10", "10_projects"):
+            self.assertIsNone(validate_pm_vault._validate_projects_dir(good), good)
+
+
 class TestSkillStaticContracts(unittest.TestCase):
     """Static structure, Python 3.9 compatibility, and generic public compliance checks."""
 
@@ -729,7 +1096,7 @@ class TestSkillStaticContracts(unittest.TestCase):
         lines = text.splitlines()
         self.assertLessEqual(len(lines), 180, f"SKILL.md has {len(lines)} lines (> 180)")
         self.assertIn("name: dual-link-pm", text)
-        self.assertIn('version: "1.0.0"', text)
+        self.assertIn('version: "1.0.1"', text)
         self.assertIn("license: MIT", text)
         self.assertNotIn("[[", text, "SKILL.md must use relative Markdown links, not wikilinks")
 

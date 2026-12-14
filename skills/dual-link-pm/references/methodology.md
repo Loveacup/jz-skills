@@ -1,6 +1,6 @@
 ---
 title: Dual-Link Project Management Methodology
-version: "1.0.0"
+version: "1.0.1"
 license: MIT
 last_reviewed: 2026-12-14
 ---
@@ -29,6 +29,18 @@ In service, software, hardware, and engineering delivery, collapsing progress in
 | **Acceptance** | `acceptance_status` | `unaccepted`, `preliminary`, `pending_final`, `accepted` | Formal stakeholder / client sign-off milestone |
 | **Payment** | `payment_status` | `unbilled`, `partial`, `pending_final_payment`, `settled` | Invoicing and financial cash collection state |
 | **Collection %** | `collection_pct` | `0`–`100` (int/float) or `null` | Verified cash collected percentage (`null` when unverified) |
+
+**Chinese enums (v1.0.1)**: the same axes accept Chinese values, mapped one-to-one in the order above:
+
+| Axis | Chinese values |
+| :--- | :--- |
+| `delivery_status` | `未启动`, `交付中`, `已交付`, `待整改` |
+| `acceptance_status` | `未验收`, `初验`, `待终验`, `已终验` |
+| `payment_status` | `未开票`, `部分回款`, `待尾款`, `已结清` |
+
+Language rules:
+- The three state fields on one project page must all use English or all use Chinese, under every locale.
+- `validate --locale auto` (default) lets different pages use different languages; `--locale en` or `--locale zh` rejects any page in the other language.
 
 **Hard rules**:
 - Marking `delivery_status: delivered` **never** implies `acceptance_status: accepted`.
@@ -78,6 +90,19 @@ Rules:
 2. `<YY>` is the two-digit year; `<WW>` is the ISO week number strictly in `01..53` (`W00` and `W54+` are invalid).
 3. `<NN>` is a zero-padded sequence number `>= 01` (`00` is invalid).
 4. **Never reuse IDs**: Completed, superseded, or cancelled IDs remain permanently retired in the ledger so historical cross-references never collide.
+5. **Prefix-less form**: `<YY>W<WW>-[AD]<NN>` (e.g. `26W50-A01`) is accepted with the same week and sequence rules. A prefix-less ID must stand alone: text such as `2026W50-A01`, `v1.26W50-A01`, URL/path segments, or `26W50-A01-x` is not read as an ID. Placeholders like `26Wnn-Axx` are ignored. Prefixed IDs keep word-boundary detection, so `ID:ALP-26W99-A01` or `https://x.io/ALP-26W99-A01` is still checked and rejected for its invalid week.
+6. **Uniqueness scope**: prefix-less IDs are unique across the whole vault (the same `26W30-A01` in two entities' ledgers is a duplicate). The prefixed and prefix-less spellings count as different IDs.
+7. **Ledger detection**: a file is a ledger when `type` is `action_ledger` / `action-ledger` / `ledger`, or its name contains `ledger`, `action`, `行动项`, `追踪台账`, `行动台账`, or `决策台账`. Files typed `project`, `project_index`, `governance`, or `note` are never ledgers. In a ledger, the first table cell or the lead token of a `- ` / `* ` list item defines an ID, and every definition counts toward `action_ids_checked` and must be unique across the vault.
+
+### 4.1a Frontmatter Edge Cases
+
+- An empty frontmatter block (`---` then `---`, or only blank/comment lines) on an ordinary note is read as `{}` and passes.
+- Any Markdown file whose name contains `-PRJ-` (case-insensitive) with missing or empty frontmatter fails, as does a `.base` file that is empty or not a mapping, and any non-empty YAML that fails to parse.
+- Whitespace-only lines (spaces or tabs) are ignored inside YAML; tab indentation on a content line is still rejected.
+
+### 4.1b Chinese Scaffolding
+
+`init-entity --lang zh` writes `00_项目总表.md`, `00_行动项台账.md`, `00_项目单页模板.md` (project skeleton inside a code fence, so it is not counted as a project), and `00_<Entity>_项目看板.base` under `--projects-dir` (default `10_项目`; English default `10_projects`). The directory name must be a single safe path segment: no whitespace, separators or slash look-alikes, `..`, leading `.`, control/format characters, NFKC-unstable characters, or Windows reserved device names.
 
 ### 4.2 End-to-End Bidirectional Linking
 

@@ -1,13 +1,13 @@
 ---
 name: dual-link-pm
-description: "Lightweight multi-entity project management built on dual-linked Markdown, native Obsidian Bases (.base) views, and a zero-dependency Python 3.9+ validator (v1.0.0 MIT). Enforces Single Source of Truth (INV-01), orthogonal Delivery × Acceptance × Payment state tracking (INV-02), an 18-field YAML frontmatter contract with null-for-unknown anti-fabrication, non-reusable weekly decision/action IDs, 28-day staleness detection, and three quantitative Phase-2 gates (PM-GATE-01/02/03) before adopting Plane, Vikunja, or Leantime. Triggers: dual-link PM, Obsidian Bases project tracking, project ledger, multi-entity portfolio board, delivery acceptance payment tracking, action item ledger, 双链项目管理, 项目台账, 交付验收回款."
-version: "1.0.0"
+description: "Lightweight multi-entity project management built on dual-linked Markdown, native Obsidian Bases (.base) views, and a zero-dependency Python 3.9+ validator (v1.0.1 MIT, bilingual en/zh enums and scaffolds). Enforces Single Source of Truth (INV-01), orthogonal Delivery × Acceptance × Payment state tracking (INV-02), an 18-field YAML frontmatter contract with null-for-unknown anti-fabrication, non-reusable weekly decision/action IDs, 28-day staleness detection, and three quantitative Phase-2 gates (PM-GATE-01/02/03) before adopting Plane, Vikunja, or Leantime. Triggers: dual-link PM, Obsidian Bases project tracking, project ledger, multi-entity portfolio board, delivery acceptance payment tracking, action item ledger, 双链项目管理, 项目台账, 交付验收回款."
+version: "1.0.1"
 license: MIT
 platforms: [linux, macos, windows]
 tags: [project-management, obsidian, obsidian-bases, markdown, knowledge-graph, workflow]
 ---
 
-# Dual-Link Project Management (`dual-link-pm` v1.0.0)
+# Dual-Link Project Management (`dual-link-pm` v1.0.1)
 
 Lightweight, git-friendly, multi-entity project portfolio management powered by **structured dual-linked Markdown + native Obsidian Bases (`.base`) + a single-writer AI assistant + deterministic stdlib validation**.
 
@@ -33,7 +33,8 @@ Lightweight, git-friendly, multi-entity project portfolio management powered by 
 3. **28-Day Staleness Auto-Alert**:
    - Any non-terminal project (`status` not in `done` / `archived`) with `(today - last_active).days >= 28` is flagged as stale.
 4. **Non-Reusable Action & Decision IDs**:
-   - Record decisions as `<PREFIX>-<YY>W<WW>-D<NN>` and action items as `<PREFIX>-<YY>W<WW>-A<NN>` (`WW` from `01` to `53`, `NN >= 01`). Closed or cancelled IDs are never reused.
+   - Record decisions as `<PREFIX>-<YY>W<WW>-D<NN>` and action items as `<PREFIX>-<YY>W<WW>-A<NN>` (`WW` from `01` to `53`, `NN >= 01`). The prefix-less form `<YY>W<WW>-[AD]<NN>` (e.g. `26W50-A01`) is also accepted. Closed or cancelled IDs are never reused. Prefix-less IDs are unique across the whole vault; the prefixed and prefix-less spellings count as different IDs.
+   - Ledgers are files with `type: action_ledger`, or named with `ledger` / `action` / `行动项` / `追踪台账` / `行动台账` / `决策台账`; `type: project`, `project_index`, `governance`, or `note` is never treated as a ledger. Placeholders such as `26Wnn-Axx` are ignored.
 
 Detailed governance rules live in [references/methodology.md](references/methodology.md).
 
@@ -48,6 +49,10 @@ Every `type: project` Markdown page MUST include all **18 fields** (exact names 
 | **INV-02 Orthogonal States (4)** | `delivery_status` (`not_started` \| `in_delivery` \| `delivered` \| `rework_required`), `acceptance_status` (`unaccepted` \| `preliminary` \| `pending_final` \| `accepted`), `payment_status` (`unbilled` \| `partial` \| `pending_final_payment` \| `settled`), `collection_pct` (`0`–`100` number or `null`) |
 | **Execution & Risk (4)** | `next_milestone`, `due_date` (`YYYY-MM-DD` or `null`), `last_active` (`YYYY-MM-DD`), `blockers` (list of strings, or `[]`) |
 | **Metadata (2)** | `version` (int or string, e.g. `1` or `v1`), `updated` (`YYYY-MM-DD`) |
+
+**Bilingual orthogonal states (v1.0.1)**: each state field also accepts a Chinese enum. Delivery `未启动` \| `交付中` \| `已交付` \| `待整改`; acceptance `未验收` \| `初验` \| `待终验` \| `已终验`; payment `未开票` \| `部分回款` \| `待尾款` \| `已结清`. The three fields on one page must all be English or all Chinese. `validate --locale auto` (default) allows each page its own language; `--locale en` / `--locale zh` force the whole vault to one language.
+
+**Empty frontmatter**: an empty header (`---` followed by `---`, or only blanks/comments) on an ordinary note is treated as `{}`. Any file whose name contains `-PRJ-` (case-insensitive) with a missing or empty header, empty or non-mapping `.base` files, and any non-empty malformed YAML still fail.
 
 **Anti-fabrication rule**: When `collection_pct` or `due_date` is unverified, write `null`—never invent percentages or target dates. When `owner` is unassigned, use an explicit pending marker such as `"[TBD]"` rather than fabricating a person.
 
@@ -73,7 +78,15 @@ python3 scripts/validate_pm_vault.py init-entity /path/to/vault --entity gamma -
 
 # 4. Scaffold a new entity (never overwrites existing files)
 python3 scripts/validate_pm_vault.py init-entity /path/to/vault --entity gamma --prefix GAM --display-name "Gamma Labs" --json
+
+# 5. Validate a Chinese vault, forcing Chinese state enums everywhere
+python3 scripts/validate_pm_vault.py validate /path/to/vault --locale zh --today 2026-12-14 --json
+
+# 6. Scaffold a Chinese entity (index, ledger, project page skeleton, .base board) under 10_项目/
+python3 scripts/validate_pm_vault.py init-entity /path/to/vault --entity alpha --prefix ALPHA --display-name "XX企业" --lang zh --json
 ```
+
+`init-entity` options: `--lang en|zh` (default `en`, identical to v1.0.0 output) and `--projects-dir <name>` (default `10_projects` for `en`, `10_项目` for `zh`). `--projects-dir` must be one directory name: empty values, any whitespace (including U+3000), `/`, `\`, `..`, control or invisible characters, Unicode slash look-alikes (e.g. U+2215, U+FF0F, U+29F8), names that change under NFKC normalization (e.g. `‥`, `．．`), a leading `.`, and Windows reserved names (`CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9`, `LPT1`–`LPT9`, any case, with or without extension) are rejected with exit code `2`.
 
 ## 6. Phase-2 Hard Gates for Heavy Open-Source PM (`PM-GATE-01/02/03`)
 

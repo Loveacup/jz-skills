@@ -1,6 +1,6 @@
 ---
 title: Obsidian Bases (.base) Authoring & Multi-Entity Guide
-version: "1.0.0"
+version: "1.0.1"
 license: MIT
 last_reviewed: 2026-12-14
 ---
