@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "slots": {
+    "routing": [
+      {"key": "Workshop", "value": "Suggest the Studio calendar", "updated_at": "2026-01-10"}
+    ],
+    "places": [
+      {"key": "Studio", "value": "Cloudberry Hall, room B", "updated_at": "2026-01-10"}
+    ],
+    "patterns": [
+      {"key": "Rehearsal", "value": "Allow ten minutes for setup", "updated_at": "2026-01-11"}
+    ],
+    "seasonal": [
+      {"key": "Exhibition", "value": "Prefer morning visits", "updated_at": "2026-01-12", "expires_at": "2027-06-30"}
+    ]
+  }
+}
