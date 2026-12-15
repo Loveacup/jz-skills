@@ -100,11 +100,23 @@ Only evaluate migrating execution tracking to **Plane**, **Vikunja**, or **Leant
 
 Even after crossing a Phase-2 gate, preserve `INV-01`: treat the external PM tool as an execution projection adapter while strategic context, decisions, and retrospectives stay in Markdown.
 
-## 7. Skill Directory Map
+## 7. High-Ambiguity Decision Anchors (Zero External Dependencies)
+
+- A decision-anchor card is a fixed question tree for one high-ambiguity trade-off: it states when it triggers, which deterministic script must run first, the decision questions to answer with evidence, and the redlines and stop conditions that cannot be crossed.
+- Routine deterministic work (frontmatter updates, ledger entries, board queries, validation, scaffolding) skips anchor cards: zero extra latency or context.
+- Only when a trigger below matches: run the L0 deterministic script first, then load exactly 1 matching `decision-anchors/*.md` and answer its question tree item by item; its section 4 redlines and stop conditions are binding.
+- Each card carries locked redlines (`immutable_redline: true`). Later iterations may only reorder or reword the questions in sections 1–3; they must never rewrite, weaken, or remove a locked redline. Everything runs on plain Markdown and the local Python validator, with zero external services or framework dependencies.
+
+| High-ambiguity trigger | L0 script | Anchor card |
+| :--- | :--- | :--- |
+| Cross-department priority conflict, scope creep, or a high-risk item that is 待物证核验 (awaiting objective evidence) or has no precedent | `scripts/validate_pm_vault.py` | [decision-anchors/cross-dept-tradeoff-and-escalation.md](decision-anchors/cross-dept-tradeoff-and-escalation.md) |
+
+## 8. Skill Directory Map
 
 - [references/methodology.md](references/methodology.md) — Full governance specification, 18-field schema, ID rules, staleness alert, and Phase-2 gates
 - [references/obsidian-bases-guide.md](references/obsidian-bases-guide.md) — Native `.base` syntax (`filters`, `formulas`, `properties`, `views`, `groupBy`) and entity scaling
 - [templates/00_Portfolio_Overview.base](templates/00_Portfolio_Overview.base) · [templates/00_Entity_Project_Board.base](templates/00_Entity_Project_Board.base) · [templates/project-page.md](templates/project-page.md) · [templates/action-items-ledger.md](templates/action-items-ledger.md)
 - [examples/starter-vault/00_Portfolio_Overview.base](examples/starter-vault/00_Portfolio_Overview.base) — Ready-to-open two-entity (`alpha` / `beta`) fictional Obsidian vault
+- [decision-anchors/cross-dept-tradeoff-and-escalation.md](decision-anchors/cross-dept-tradeoff-and-escalation.md) — High-ambiguity decision-anchor card (see Section 7)
 - [scripts/validate_pm_vault.py](scripts/validate_pm_vault.py) — Deterministic stdlib validator and `init-entity` scaffolder
 - [tests/test_dual_link_pm.py](tests/test_dual_link_pm.py) — Automated unit, boundary, security, and compliance test suite

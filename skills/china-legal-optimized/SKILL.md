@@ -76,11 +76,26 @@ tags: [legal, china-law, contract-review, labor, ai-compliance, engineering-bidd
 
 ---
 
+## 高歧义决策判断锚点（零外部依赖）
+
+- 判断锚点卡是针对少数高歧义取舍场景的固定问题树：写明触发条件、必须先跑的确定性脚本、逐条回答的决策问题与证据锚，以及不可越界的红线和停手条件。
+- 例行确定性任务（法律咨询、计算、期间推算、`.docx` 批注校验、Playbook 标准一致项）不加载锚点卡，零额外延迟与上下文。
+- 仅当命中下表高歧义触发条件时：先运行 L0 确定性脚本，再只加载 1 张匹配的 `decision-anchors/*.md`，逐条回答其问题树；红线与停手条件以卡片第 4 节为准。
+- 每张判断锚点卡自带锁定红线（`immutable_redline: true`），后续迭代仅优化问题顺序与表达，不得改写或削弱锁定红线；全部流程以纯 Markdown 与本地 Python 脚本运行，零外部服务或框架依赖。
+
+| 高歧义触发 | L0 脚本 | 锚点卡 |
+|---|---|---|
+| 可协商偏离（Negotiable Deviation）首选改法被拒，进入多轮让步 / 交换条件 / BATNA 停手线 | `scripts/legal_calc.py` | [`decision-anchors/negotiation-concession-ladder.md`](decision-anchors/negotiation-concession-ladder.md) |
+| 无外置 Playbook，却被要求按公司立场取舍 | `scripts/legal_calc.py` | [`decision-anchors/no-playbook-baseline.md`](decision-anchors/no-playbook-baseline.md) |
+
+---
+
 ## 三、目录索引与合规说明
 
 - `verification/`：`gates.md` · `volatility-classes.md` · `web-research-gate.md` · `version-schema.md` · `output-gate.md`
 - `cross-cutting/`：`grill-framework.md` · `source-tags.md` · `non-lawyer-gate.md` · `output-checklist.md` · `anti-patterns.md`
 - `references/`：9 份领域参考文档 + `compliance-verification.md` + `cc-review-2026-06-01.md`
+- `decision-anchors/`：2 张高歧义判断锚点卡（见上方「高歧义决策判断锚点」路由表）
 - `scripts/`：`legal_calc.py` · `verify_docx_comments.py`（纯 Python 3.9+ 标准库，零第三方依赖）
 - `tests/`：`test_china_legal_v2.py`（全链路单元测试与静态契约校验）
 
