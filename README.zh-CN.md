@@ -6,13 +6,13 @@
 
 **与框架解耦的精选 AI Agent Skills 陈列仓，按需挑取单个技能文件夹接入主流 CLI 与 IDE。**
 
-[![精选技能：9](https://img.shields.io/badge/%E7%B2%BE%E9%80%89%E6%8A%80%E8%83%BD-9-10B981.svg)](#curated-skills)
+[![精选技能：10](https://img.shields.io/badge/%E7%B2%BE%E9%80%89%E6%8A%80%E8%83%BD-10-10B981.svg)](#curated-skills)
 [![独立伙伴仓：5](https://img.shields.io/badge/%E7%8B%AC%E7%AB%8B%E4%BC%99%E4%BC%B4%E4%BB%93-5-38BDF8.svg)](#companion-repos)
 [![License: MIT](https://img.shields.io/badge/License-MIT-64748B.svg)](LICENSE)
 
 [English](README.md) | 简体中文
 
-[生态版图](#ecosystem) · [9 个内置技能](#curated-skills) · [独立伙伴仓](#companion-repos) · [快速上手](#quick-start) · [目录详情与迁移](#deep-dives)
+[生态版图](#ecosystem) · [10 个内置技能](#curated-skills) · [独立伙伴仓](#companion-repos) · [快速上手](#quick-start) · [目录详情与迁移](#deep-dives)
 
 </div>
 
@@ -29,18 +29,18 @@
 ## 生态版图
 
 <p align="center">
-  <img src="assets/ecosystem-map.svg" alt="jz-skills 生态版图：展示仓内 skills 目录的 9 个精选技能与 5 个独立公开伙伴仓的定位分工" width="1100" />
+  <img src="assets/ecosystem-map.svg" alt="jz-skills 生态版图：展示仓内 skills 目录的 10 个精选技能与 5 个独立公开伙伴仓的定位分工" width="1100" />
 </p>
 
-*概念导航图：`jz-skills` 仓内 `skills/` 收录 9 个可独立取用的精选领域技能，另 5 个体量更大、迭代独立的专项工具仓在各自的公开 GitHub 仓库中单独维护与发版。*
+*概念导航图：`jz-skills` 仓内 `skills/` 收录 10 个可独立取用的精选领域技能，另 5 个体量更大、迭代独立的专项工具仓在各自的公开 GitHub 仓库中单独维护与发版。*
 
-- **仓内 `skills/`（9 个精选技能）**：聚焦垂直领域的工作流、验证门禁与轻量脚本，直接从本仓按目录挑取使用。
+- **仓内 `skills/`（10 个精选技能）**：聚焦垂直领域的工作流、验证门禁与轻量脚本，直接从本仓按目录挑取使用。
 - **独立公开伙伴仓（5 个）**：面向工程对抗验证、文档双向转换、3D 打印建模与技能治理的独立专项仓库，各自拥有完整 CLI、测试套件与独立许可证。
 
 ---
 
 <a id="curated-skills"></a>
-## 9 个精选内置技能
+## 10 个精选内置技能
 
 | 技能 | 核心定位与工作流 | 适用场景 | 亮点约束与边界说明 |
 | :--- | :--- | :--- | :--- |
@@ -52,6 +52,7 @@
 | [`dual-link-pm`](skills/dual-link-pm/SKILL.md) | 轻量级多实体双链项目管理体系（v1.0.1 纯 MIT，中英双语枚举与脚手架）：坚持结构化双链 Markdown 单真源（`INV-01`）与交付 × 验收 × 回款三态正交解耦（`INV-02`），内置 18 字段 Frontmatter 契约、原生 Obsidian Bases（`.base`）跨实体总览与单实体看板、永不复用的周次决策/行动项编码，以及零依赖纯 Python 3.9+ 校验与脚手架脚本。 | 多实体精益项目组合管理、交付/验收/回款解耦追踪与 Obsidian Bases 多维看板 | 未核实回款率与到期日强制填 `null`（零虚构）、内置 28 天静默自动预警与单写者 AI 助理纪律，并设定升级重型开源 PM（Plane / Vikunja / Leantime）的三条量化硬门槛（`PM-GATE-01/02/03`）。 |
 | [`bookmark-organizer`](skills/bookmark-organizer/SKILL.md) | 把多年沉积的浏览器书签当作个人档案来策展的三层本体工作流——按行动性分为 **工作台**（高频直达）、**资料库**（可检索参考）与 **年轮**（按时代保真留存），产出可重导入的 Chrome Bookmarks JSON、聚合治理报告与删除/重命名双台账。 | 治理积累多年的大体积浏览器书签，兼顾高频效率与历史留存 | 原件只读、输入输出 URL 零丢失、判断类步骤全局上下文执行（禁止分块乱分）、硬性结构上限（深度 `<= 3`、单夹 `<= 50`、禁“杂项”桶、清空收件箱），敏感目录全程仅输出聚合计数。 |
 | [`blip-transfer`](skills/blip-transfer/SKILL.md) | 面向 macOS 已安装 Blip 桌面端的文件传输技能：提供非官方、带版本探测的本地无头 RPC CLI（支持在 Mac 锁屏状态下发起新的常规文件传输）及独立的解锁桌面 Swift GUI 助手，并维护跨运行时共享的设备与联系人核对记录。 | 在 macOS 上通过编程 CLI 发起经用户当次授权的 Blip 文件发送 | **仅限 macOS Blip 桌面端。** 内置严格隐私与授权硬门禁：私人设备清单存于仓外本地文件（`~/.agents/private/blip-transfer/devices.json`），新条目必须由人工确认类型与归属，每次发送须当次明确授权，不支持的沙箱环境闭锁拒绝且绝不绕过。 |
+| [`calendar-manager`](skills/calendar-manager/SKILL.md) | 通过 macOS EventKit 管理日程与 Apple 提醒事项，将截图、票据和录音转写整理为日程，通过 iCloud CalDAV（RFC 8607）上传原图并下载校验 SHA-256。 | 预约排期、冲突检查、占位日程更新与原图核验 | **日历白名单默认关闭。** 私人配置和路由规则保存在仓外。更新时原地替换提醒，手机端可访问性需实机确认。 |
 | [`expert-learning-guide`](skills/expert-learning-guide/SKILL.md) | 自适应专业问答、概念拆解与渐进式教学技能：按学习者的真实目的与当前基础动态选择核心框架、误区边界、类比机制与可选单题主动检索反馈，把“真正理解”本身视作完整终点。 | 快速入门陌生专业领域、厘清复杂概念机制或进行交互式练习 | 单文件零依赖技能。不强行套用 30 天计划或强迫测验；对时效性或高风险结论强调一手查证并区分事实、推断与建议，对医疗/法律/财务边界作清晰提示。 |
 
 ---
@@ -109,6 +110,7 @@ cp -R "skills/${SKILL_NAME}" "${TARGET_REPO}/.agents/skills/${SKILL_NAME}"
 - 多数技能为纯 Markdown 工作流或仅依赖 Python 3 标准库（`expert-learning-guide`、`china-legal-optimized`、`cqi-plan-writer`、`goalgen`、`dual-link-pm`、`bookmark-organizer`）。
 - `destiny-matrix` 排盘脚本按需使用 `lunar_python`、`iztro-py`、`pyswisseph`、`geonamescache`、`timezonefinder` 等 Python 包，详见 `skills/destiny-matrix/SKILL.md`。
 - `blip-transfer` 仅适用于已安装 Blip 桌面端的 macOS，首次使用前需运行 `python3 skills/blip-transfer/scripts/inventory.py init` 初始化本地私人设备清单。
+- `calendar-manager` 需要 Python 3.11+。EventKit 路径需要 macOS 14+、Swift 与相应完整访问权限。首次使用请先发现日历，再按[配置示例](skills/calendar-manager/examples/config.example.json)在仓外建立白名单。
 - 部分技能（如研究与文档交付类）支持在环境已装配套辅助 CLI 时按技能内部说明自动增强，未安装时亦可独立运行。
 
 ---
@@ -125,7 +127,7 @@ cp -R "skills/${SKILL_NAME}" "${TARGET_REPO}/.agents/skills/${SKILL_NAME}"
 jz-skills/
 ├── assets/
 │   ├── banner.svg                          # 首屏横幅
-│   └── ecosystem-map.svg                   # 9 个精选技能与 5 个独立伙伴仓生态版图
+│   └── ecosystem-map.svg                   # 10 个精选技能与 5 个独立伙伴仓生态版图
 ├── scripts/
 │   └── verify_repo.py                      # 本地目录结构、frontmatter、链接、资产与隐私自检脚本
 ├── skills/
@@ -137,6 +139,7 @@ jz-skills/
 │   ├── dual-link-pm/                       # 18 文件：SKILL.md + references/ (2) + templates/ (4) + examples/starter-vault/ (9) + scripts/validate_pm_vault.py + tests/test_dual_link_pm.py
 │   ├── bookmark-organizer/                 # 4 文件：SKILL.md + scripts/bookmark-cli.py + references/ (2)
 │   ├── blip-transfer/                      # 13 文件：SKILL.md + scripts/ (5：blip-rpc.py、inventory.py、annotate.py、blip.swift、verified-builds.json) + references/ (5) + tests/ (2)
+│   ├── calendar-manager/                   # 23 文件：SKILL.md + scripts/ (7) + references/ (10) + examples/ (2) + tests/ (3)
 │   └── expert-learning-guide/              # 1 文件：单文件自包含 SKILL.md
 ├── LICENSE                                 # MIT 许可证
 ├── README.md                               # 英文主文档

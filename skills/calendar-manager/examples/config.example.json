@@ -1,0 +1,6 @@
+{
+  "allowed_calendars": ["Personal", "Work", "Family"],
+  "allowed_reminder_lists": ["Tasks"],
+  "timezone": "Asia/Shanghai",
+  "sops_file": ""
+}

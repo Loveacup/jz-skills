@@ -1,0 +1,3 @@
+# Replacing a hold
+
+Search both the old and new time windows. Verify one matching ID, check the new window for other events and confirm any conflicts. Update that ID in place. A changed title or venue defeats exact duplicate detection on add. Omitted alarm flags preserve alerts. Supplying `--alarm-min` replaces the complete set with distinct nonnegative minutes, each stored as −60 × minutes in seconds. Zero means at start. Verify offsets and check that the old slot has no duplicate. Preserve meeting links and existing attachments. Stop for ambiguous matches, detached occurrences or recurring edits.

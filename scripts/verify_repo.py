@@ -16,6 +16,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 EXPECTED_SKILLS: Tuple[str, ...] = (
     "blip-transfer",
+    "calendar-manager",
     "bookmark-organizer",
     "china-legal-optimized",
     "cqi-plan-writer",
@@ -275,7 +276,7 @@ def check_docs_and_assets(repo_root: Path) -> Tuple[List[str], int]:
 
 
 def check_skills_layout(repo_root: Path) -> List[str]:
-    """Ensure skills/ contains exactly the 9 expected skill directories."""
+    """Ensure skills/ contains exactly the expected skill directories."""
     errors: List[str] = []
     skills_dir = repo_root / "skills"
     if not skills_dir.is_dir():

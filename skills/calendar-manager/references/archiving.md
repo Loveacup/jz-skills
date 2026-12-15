@@ -1,0 +1,3 @@
+# Archive in place
+
+`scripts/archive-calendar.sh Work 90 --dry-run` and `python3 -B scripts/archive_old_events.py 90 Work --dry-run` preview past, nonrecurring, unmarked events. The calendar is required. Default age is 90 days, valid range 1–36500. The desktop preview needs Automation permission. Only after approval use `--apply`. The helper rejects ambiguous or oversized batches (over 300), matches preview UIDs to EventKit, verifies unchanged records, prefixes titles with `[Archived] ` and reads back. It never moves or deletes events. A partial batch may remain after interruption. Preview again before continuing.
